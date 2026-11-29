@@ -181,6 +181,16 @@
       "host": "react",
       "partition": "default",
       "after": "Open http://react.local, or just press BOOT on the board"
+    },
+    {
+      "id": "22-tapwar",
+      "title": "Tap War",
+      "chapter": "chapters/22-tapwar",
+      "sketch": "chapters/22-tapwar/src/tapwar",
+      "description": "A tug-of-war party game on the board's own WiFi. Two teams mash their phones to drag the rope; the whole screen leans toward whoever's winning. No internet, no app.",
+      "wifi": "TapWar",
+      "partition": "default",
+      "after": "Join the WiFi TapWar and the game opens (or http://192.168.4.1). Add #tv on a laptop or TV for the big screen."
     }
   ],
   "devices": [
