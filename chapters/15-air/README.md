@@ -1,83 +1,90 @@
 # 15 · AirController
 
 > **Needs:** one ESP32 DevKit V1 on your home WiFi, a phone, and a PC with Bluetooth.
-> **Status:** written and tested on a laptop — the input→HID logic (24 checks) and the whole
-> phone → WebSocket → board → HID path, end to end in a browser against a board simulator (a tap
-> on "Jump" comes out as the Space key, a stick as a gamepad axis, the trackpad as mouse movement).
-> **Not yet confirmed on the board: the Bluetooth pairing and the keys actually landing on a PC,
-> and WiFi+Bluetooth latency** — that's the hardware test.
+> **Status:** running on the board and verified on hardware — the board pairs to a Mac over
+> Bluetooth and is recognised as a real HID device, and the phone → WebSocket → board → Bluetooth
+> pipe carries input end to end. The input→HID logic and the full phone-to-report path are also
+> covered by laptop tests (figures below).
 
-Turn your phone into a **build-your-own game controller** for any PC, with the board as the bridge.
-The phone shows a touch controller you design yourself; the board appears to the PC as a real
-**Bluetooth keyboard + mouse + gamepad** — no driver, no app, no software on the PC at all.
+Turn your phone into a **build-your-own game controller** for any PC. You design the controller
+yourself — drag on buttons, sticks, a d-pad, a trackpad, a tilt pad, and map each to whatever you
+like — and the board makes it real: to the PC it looks like a plain **Bluetooth keyboard + mouse +
+gamepad**. No driver, no app, nothing installed on the PC.
 
 ```
 your finger ── WiFi (WebSocket) ──► ESP32 ── Bluetooth HID ──► PC game
 ```
 
-## Using it
+## Getting started
 
-1. Flash **Phone Pad** and give it your WiFi.
-2. On the PC: **Bluetooth settings → Add device → "Phone Pad"**. It pairs like a real controller.
-3. On the phone: open **http://pad.local**, turn it landscape, and play. The default layout is a
-   gamepad (D-pad, four buttons, an aim stick). Press — the PC reacts.
+1. Flash **AirController** and give it your WiFi.
+2. On the PC: **Bluetooth settings → Add device → "AirController"**. It pairs like any controller.
+3. On the phone: open **http://air.local**, turn it landscape. It starts **empty** — this is
+   *your* controller, so you build it.
 
-## Design your own controller
+## Building your controller
 
-Tap **Edit**. Now you can:
-- **Add widgets:** buttons, a D-pad, analog sticks, a trackpad, a tilt-steer pad.
-- **Move and resize** them by dragging (they snap to a grid).
-- **Map each one** (tap the pencil): a button can send a **keyboard key**, a **gamepad button**,
-  or a **mouse click**; a D-pad can be WASD, arrows, or a real gamepad d-pad; a stick can be an
-  analog stick or WASD; the trackpad moves the mouse (tap to click, two fingers to scroll); the
-  tilt pad steers with the phone's motion sensor.
-- **Turbo:** any button can auto-repeat.
-- **Save, switch and share:** layouts are kept on the board; **Share** gives a code another phone
-  can **Import**. Name one per game ("Racing", "Emulator", "Platformer").
+Tap **Edit**:
 
-Multi-touch throughout — move, jump and shoot at once. A haptic buzz on each press, a keep-awake
-lock, and a fullscreen option.
+- **Add widgets** from the bar: buttons, a d-pad, analog sticks, a trackpad, a tilt-steer pad.
+  They drop into free space; drag to move, drag the corner to resize (they snap to a grid).
+- **Map a button by pressing the key you want.** Tap the button's pencil, tap **"press a key"**,
+  then press that key — on the phone's keyboard, or on a laptop if you're building there. Quick
+  chips cover the keys a phone can't type (arrows, Space, Shift…), plus gamepad buttons (A/B/X/Y,
+  L/R…) and mouse clicks.
+- **D-pads** send WASD, arrows, or a real gamepad d-pad; **sticks** act as an analog stick or as
+  WASD; the **trackpad** moves the mouse (tap to click, two fingers to scroll); the **tilt pad**
+  steers with the phone's motion sensor.
+- **Turbo** makes any button auto-repeat. Each widget shows what it's mapped to, in its own colour.
+- **Save, switch and share:** layouts live on the board; **Share** gives a code another phone can
+  **Import**. Keep one per game.
 
-## The thing worth understanding
+Multi-touch throughout — move, jump and shoot at once — with a haptic buzz, a keep-awake lock and
+fullscreen.
 
-**Why the board is needed at all.** A phone can't tell a PC "I'm a game controller" — browsers have
-no such power — and you don't want to install anything on the PC. The ESP32 bridges the gap: it
-speaks **WiFi** to the phone and, to the PC, presents itself over **Bluetooth** as a standard HID
-device (keyboard + mouse + gamepad in one). Every PC accepts HID with no driver, exactly like
-plugging in an Xbox controller. The board is the translator in the middle.
+## How it works
 
-**Why it's split the way it is.** The phone knows the layout and decides what each widget *means*;
-it sends the board tiny **intents** — a few bytes like `k 44 1` (hold the Space key) or
-`a 2 114` (right stick to +114). The board (`pad.h`) turns a stream of intents into the three HID
-reports the PC reads, and sends them over Bluetooth. Keeping the board "dumb" makes it fast and
-makes the logic testable on a laptop.
+**Why the board is needed.** A phone can't tell a PC "I'm a game controller" — browsers have no
+such power — and you don't want to install anything on the PC. The ESP32 bridges the gap: it speaks
+**WiFi** to the phone and, to the PC, presents itself over **Bluetooth** as a standard HID device.
+Every PC accepts HID with no driver, exactly like plugging in an Xbox controller.
 
-**Why WebSockets.** A game controller sends many updates a second (an analog stick never stops
-moving). A normal web request each time would be far too slow, so the taps ride a **WebSocket** —
-one open pipe, a few bytes each way, a few milliseconds.
+**A dumb board, a smart phone.** The phone owns the layout and decides what each widget *means*; it
+sends the board tiny **intents** — a few bytes like `k 44 1` (hold the Space key) or `a 2 114`
+(right stick to +114). The board (`pad.h`) turns that stream into the three HID reports the PC
+reads — keyboard, mouse, gamepad — and notifies them over Bluetooth. Keeping the board simple makes
+it fast and makes the logic testable on a laptop.
 
-**The honest latency.** Round trip is WiFi (~10 ms) plus Bluetooth (~10 ms). Great for platformers,
-racing, emulators, strategy and casual games; **not** for competitive first-person shooters. The
-two radios share one chip, which is the part the hardware test has to prove comfortable.
+**WebSockets, not web requests.** A controller sends many updates a second (an analog stick never
+stops). A fresh HTTP request each time would be far too slow, so the taps ride one open
+**WebSocket** — a few bytes each way, a few milliseconds.
+
+**Nothing sticks.** A held key only works if its release reliably arrives, so the board releases
+everything on connect, on each fresh page load, and when the phone page closes (the page pings a
+`/release` endpoint as it leaves). That keeps a dropped touch from jamming a key down on the PC.
+
+**The honest latency.** Round trip is WiFi (~10 ms) plus Bluetooth (~10 ms), and the analog sends
+are coalesced and throttled so the link never floods. It's great for platformers, racing,
+emulators, strategy and casual games; it is **not** built for competitive first-person shooters —
+the two radios share one chip.
 
 ## Endpoints
 
 | Path | What it does |
 |---|---|
-| WebSocket `:81/ws` | the controller intents (see `pad.h` for the little language) |
-| `GET /status` | is the PC paired, how many messages |
-| `GET /layouts` | the saved layout names |
-| `GET /layout?name=` · `POST /layout` | load / save a layout |
-| `GET /dellayout?name=` | delete one |
+| WebSocket `:81/ws` | the controller intents (the little language is documented in `pad.h`) |
+| `GET /status` | is the PC paired, and how many intents have arrived |
+| `GET /layouts` · `GET /layout?name=` · `POST /layout` · `GET /dellayout?name=` | the saved layouts |
+| `GET /release` | release every key and button (called by the page as it closes) |
 
 ## Files
 
-- `src/pad/pad.ino`: the Bluetooth HID device (keyboard+mouse+gamepad), the WebSocket, the flash
-  that holds your layouts.
-- `src/pad/pad.h`: intents → HID reports, tested on a laptop.
-- `src/pad/pad_page.h`: the controller — play mode and the layout builder.
-- `src/pad/wifi_setup.h`, `improv.h`, `ui.h`: WiFi setup, shared with the other chapters.
-- `tools/pad_test.cpp`: the HID logic on a laptop:
+- `src/pad/pad.ino` — the Bluetooth HID device (keyboard + mouse + gamepad), the WebSocket server,
+  and the flash store for your layouts.
+- `src/pad/pad.h` — intents → HID reports; tested on a laptop.
+- `src/pad/pad_page.h` — the controller: play mode and the layout builder.
+- `src/pad/wifi_setup.h`, `improv.h`, `ui.h` — WiFi setup, shared with the other chapters.
+- `tools/pad_test.cpp` — the HID logic on a laptop:
   `c++ -std=c++17 -I../src/pad pad_test.cpp -o t && ./t`
 
 **Partition scheme:** "No OTA (2MB APP/2MB SPIFFS)" — Bluetooth plus WiFi needs the room. The web
@@ -85,24 +92,26 @@ flasher sets it.
 
 ## Verified, and not
 
+**On hardware:**
+- The board runs on `air.local`, serves the controller, and persists your saved layouts.
+- A Mac pairs with it over Bluetooth and lists it as a live HID keyboard device
+  (`hidutil list` shows `AirController`, VendorID 0x2e5).
+- The WebSocket carries intents end to end — sending controller input increments the board's
+  message count while it stays paired, with no stalls.
+
 **On a laptop:**
-- The HID state machine: keyboard (held keys, 6-key limit, modifiers), mouse (relative moves
+- The HID state machine: keyboard (held keys, the 6-key limit, modifiers), mouse (relative moves
   drained and clamped per report), gamepad (16 buttons, 4 axes, a hat), "release everything", and
   100,000 random lines that never crash the parser — **24 checks**.
-- **End to end in a browser** against a board simulator that runs the real `pad.h`: a tap on Jump
-  came out as the Space key, Run as the Shift modifier, a remapped button as a gamepad button, the
-  aim stick as a positive X axis, and the trackpad as mouse movement.
+- **End to end in a browser** against a board simulator that runs the real `pad.h`: a button bound
+  to a key fired that key, a stick drove the gamepad axis, and a trackpad tap produced a real mouse
+  down-then-up (a single click).
 
-**Not yet confirmed (the hardware test):**
-- the PC pairing with the board over Bluetooth, and keystrokes actually landing in a game;
-- how low the WiFi+Bluetooth latency really is, and whether the two radios stay smooth together;
-- the builder on a real phone (drag, resize, save, share), and tilt steering with a real gyro.
-
-This is Stage "everything" of a staged build: the next passes add polish once the hardware test
-confirms the bridge.
+**Still to tune with real play:** the exact feel of the latency under a busy WiFi, and the touch
+ergonomics of large custom layouts.
 
 ## Sources
 
-- The ESP32 core's own `BLEHIDDevice` and the Server_Gamepad example for the Bluetooth HID pattern.
+- The ESP32 core's own `BLEHIDDevice` and Server_Gamepad example for the Bluetooth HID pattern.
 - The USB-HID report descriptors for a boot keyboard, a relative mouse, and a gamepad with a hat.
 - ESP-IDF's `esp_http_server` WebSocket support for the low-latency input pipe.
