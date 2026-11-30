@@ -1,205 +1,215 @@
 {
-  "projects": [
-    {
-      "id": "01-local-chat",
-      "title": "A chat room that needs nothing",
-      "chapter": "chapters/01-a-chat-room-that-needs-nothing",
-      "sketch": "chapters/01-a-chat-room-that-needs-nothing/src/local-chat",
-      "description": "The board makes its own WiFi and everyone in range chats on it. No router, no internet, no account.",
-      "wifi": "devkit-chat",
-      "partition": "default",
-      "after": "Join the WiFi devkit-chat and open http://192.168.4.1"
-    },
-    {
-      "id": "02-remote",
-      "title": "A remote for the whole machine",
-      "chapter": "chapters/02-a-remote-for-the-whole-machine",
-      "sketch": "chapters/02-a-remote-for-the-whole-machine/src/remote",
-      "description": "Pairs to a laptop as a Bluetooth keyboard and serves the buttons to your phone over WiFi: slides, media keys, typing.",
-      "wifi": "devkit-remote",
-      "partition": "huge_app",
-      "after": "Pair devkit-remote from the laptop's Bluetooth settings, then join the WiFi devkit-remote on your phone"
-    },
-    {
-      "id": "03-tic-tac-toe",
-      "title": "Tic-tac-toe with a short memory",
-      "chapter": "chapters/03-tic-tac-toe-with-a-short-memory",
-      "sketch": "chapters/03-tic-tac-toe-with-a-short-memory/src/xo",
-      "description": "Two phones, rooms by code, the board as referee. Classic, or vanishing: three marks each, the oldest disappears.",
-      "wifi": "devkit-xo",
-      "partition": "default",
-      "after": "Join the WiFi devkit-xo and open http://192.168.4.1"
-    },
-    {
-      "id": "04-hide-the-board",
-      "title": "Hide the board",
-      "chapter": "chapters/04-hide-the-board",
-      "sketch": "chapters/04-hide-the-board/src/hide",
-      "description": "A hot-and-cold hunt for the board itself: each phone's meter warms as the board hears it louder. Press BOOT to claim it.",
-      "wifi": "devkit-hide",
-      "partition": "default",
-      "after": "Move the board to a power bank, then join the WiFi devkit-hide and open http://192.168.4.1"
-    },
-    {
-      "id": "05-dots-and-boxes",
-      "title": "Dots and boxes",
-      "chapter": "chapters/05-dots-and-boxes",
-      "sketch": "chapters/05-dots-and-boxes/src/boxes",
-      "description": "Two to four players, 4×4, 6×6 or 9×9. Close a box and you go again; the board keeps score.",
-      "wifi": "devkit-boxes",
-      "partition": "default",
-      "after": "Join the WiFi devkit-boxes and open http://192.168.4.1"
-    },
-    {
-      "id": "06-mirror",
-      "title": "A mirror that knows the day",
-      "chapter": "chapters/06-a-mirror-that-knows-the-day",
-      "sketch": "chapters/06-a-mirror-that-knows-the-day/src/mirror",
-      "description": "A smart-mirror screen for any tablet, phone or laptop: clock, weather, air, headlines, on this day. White on black by day, black on white at night.",
-      "wifi": "your home WiFi",
-      "wifi_setup": true,
-      "host": "mirror",
-      "partition": "default",
-      "after": "Connect it to your WiFi below, then open http://mirror.local on any screen"
-    },
-    {
-      "id": "07-drop",
-      "title": "Drop a file, pick it up",
-      "chapter": "chapters/07-drop-a-file-pick-it-up",
-      "sketch": "chapters/07-drop-a-file-pick-it-up/src/drop",
-      "description": "Send a file of any size from one device to another through the board, which keeps none of it. Plus shared text notes that clear themselves after a day.",
-      "wifi": "devkit-drop",
-      "wifi_setup": true,
-      "host": "drop",
-      "partition": "default",
-      "after": "Open http://drop.local on both devices (or join devkit-drop if you skip the WiFi step)"
-    },
-    {
-      "id": "08-ludo",
-      "title": "Ludo",
-      "chapter": "chapters/08-ludo",
-      "sketch": "chapters/08-ludo/src/ludo",
-      "description": "The game everyone knows, for 2-4 phones, refereed by the board. Classic or quick, a turn clock, reaction emojis, and a spectator view. Home WiFi or its own network.",
-      "wifi": "devkit-ludo",
-      "wifi_setup": true,
-      "host": "ludo",
-      "partition": "default",
-      "after": "Open http://ludo.local on each phone (or join devkit-ludo if you skip the WiFi step)"
-    },
-    {
-      "id": "09-pet",
-      "title": "A pet that lives on the WiFi",
-      "chapter": "chapters/09-a-pet-that-lives-on-the-wifi",
-      "sketch": "chapters/09-a-pet-that-lives-on-the-wifi/src/pet",
-      "description": "A border collie puppy, kitten, bunny, fox kit or panda cub that lives on the board and sits on your computer screen, over any app, wherever you put it, now and then walking off to another computer. Look after it from a phone.",
-      "wifi": "devkit-pet",
-      "wifi_setup": true,
-      "host": "pet",
-      "partition": "default",
-      "after": "Open http://pet.local on your phone to adopt it, then add each computer with the one-line command shown there"
-    },
-    {
-      "id": "10-scan",
-      "title": "Who's on my WiFi",
-      "chapter": "chapters/10-whos-on-my-wifi",
-      "sketch": "chapters/10-whos-on-my-wifi/src/scanner",
-      "description": "A network scanner on the board, like Angry IP Scanner: every device on your WiFi with its maker, name, speed and open ports, a live latency graph, new-device alerts, Wake-on-LAN, CSV export, and messages to your computers.",
-      "wifi": "devkit-scan",
-      "wifi_setup": true,
-      "host": "scan",
-      "partition": "min_spiffs",
-      "after": "Open http://scan.local on your phone; the first scan takes about 20 seconds"
-    },
-    {
-      "id": "11-tambola",
-      "title": "Tambola",
-      "chapter": "chapters/11-tambola",
-      "sketch": "chapters/11-tambola/src/tambola",
-      "description": "Tambola (Housie) for the whole room: the board makes proper tickets, calls the numbers in English or Hindi, and checks every claim. Up to 30 phones, plus a big caller screen for the TV.",
-      "wifi": "devkit-tambola",
-      "wifi_setup": true,
-      "host": "tambola",
-      "partition": "default",
-      "after": "Open http://tambola.local on your phone and start a game; open the caller screen on a TV or laptop"
-    },
-    {
-      "id": "12-talk",
-      "title": "Talk across languages",
-      "chapter": "chapters/12-talk",
-      "sketch": "chapters/12-talk/src/talk",
-      "description": "Everyone in the room speaks and reads in their own language, in 25 languages from Hindi and Tamil to Japanese. Phones listen, translate and speak; the board keeps the room, with live captions for a TV.",
-      "wifi": "devkit-talk",
-      "wifi_setup": true,
-      "host": "talk",
-      "partition": "default",
-      "after": "Open https://talk.local on your phone and accept the 'not private' warning once (the board made its own certificate). For captions on a TV, open http://talk.local/#tv=CODE"
-    },
-    {
-      "id": "13-clip",
-      "title": "One clipboard",
-      "chapter": "chapters/13-clipboard",
-      "sketch": "chapters/13-clipboard/src/clip",
-      "description": "Copy on one device, paste on another: computers sync by themselves, phones in one tap. History, pins, one-time items and a hotkey picker. End-to-end encrypted: the board never sees your clipboard.",
-      "wifi": "devkit-clip",
-      "wifi_setup": true,
-      "host": "clip",
-      "partition": "default",
-      "after": "On each computer run: curl -fsSL http://clip.local/i | sh  (Windows: irm http://clip.local/i.ps1 | iex). On phones open https://clip.local"
-    },
-    {
-      "id": "14-noads",
-      "title": "No ads on this WiFi",
-      "chapter": "chapters/14-noads",
-      "sketch": "chapters/14-noads/src/noads",
-      "description": "An ad blocker for every phone and laptop: join the board's NoAds WiFi and ~180,000 ad and tracker addresses go nowhere. Dashboard, pause, your own lists.",
-      "wifi_setup": true,
-      "host": "noads",
-      "wifi": "your home WiFi, then NoAds",
-      "partition": "no_ota",
-      "after": "Open http://noads.local for the NoAds password, then join NoAds on your phones"
-    },
-    {
-      "id": "15-air",
-      "title": "AirController",
-      "chapter": "chapters/15-air",
-      "sketch": "chapters/15-air/src/pad",
-      "description": "Turn your phone into a build-your-own game controller for any PC. The board is a Bluetooth keyboard+mouse+gamepad; design your layout, map keys, and play. No driver, no app.",
-      "wifi": "your home WiFi",
-      "wifi_setup": true,
-      "host": "air",
-      "partition": "no_ota",
-      "after": "Pair \"AirController\" in the PC's Bluetooth settings, then open http://air.local on your phone"
-    },
-    {
-      "id": "21-reaction",
-      "title": "Reaction",
-      "chapter": "chapters/21-reaction",
-      "sketch": "chapters/21-reaction/src/reaction",
-      "description": "Press BOOT when the blue LED lights. The board times you to the millisecond and keeps a top ten.",
-      "wifi": "devkit-react",
-      "wifi_setup": true,
-      "host": "react",
-      "partition": "default",
-      "after": "Open http://react.local, or just press BOOT on the board"
-    },
-    {
-      "id": "22-tapwar",
-      "title": "Tap War",
-      "chapter": "chapters/22-tapwar",
-      "sketch": "chapters/22-tapwar/src/tapwar",
-      "description": "A tug-of-war party game on the board's own WiFi. Two teams mash their phones to drag the rope; the whole screen leans toward whoever's winning. No internet, no app.",
-      "wifi": "TapWar",
-      "partition": "default",
-      "after": "Join the WiFi TapWar and the game opens (or http://192.168.4.1). Add #tv on a laptop or TV for the big screen."
-    }
-  ],
-  "devices": [
-    {
-      "id": "esp32",
-      "name": "ESP32 (DevKit V1)",
-      "fqbn": "esp32:esp32:esp32",
-      "chip": "ESP32",
-      "tested": true
-    }
-  ]
+ "projects": [
+  {
+   "id": "01-local-chat",
+   "title": "A chat room that needs nothing",
+   "chapter": "chapters/01-a-chat-room-that-needs-nothing",
+   "sketch": "chapters/01-a-chat-room-that-needs-nothing/src/local-chat",
+   "description": "The board makes its own WiFi and everyone in range chats on it. No router, no internet, no account.",
+   "wifi": "devkit-chat",
+   "partition": "default",
+   "after": "Join the WiFi devkit-chat and open http://192.168.4.1"
+  },
+  {
+   "id": "02-remote",
+   "title": "A remote for the whole machine",
+   "chapter": "chapters/02-a-remote-for-the-whole-machine",
+   "sketch": "chapters/02-a-remote-for-the-whole-machine/src/remote",
+   "description": "Pairs to a laptop as a Bluetooth keyboard and serves the buttons to your phone over WiFi: slides, media keys, typing.",
+   "wifi": "devkit-remote",
+   "partition": "huge_app",
+   "after": "Pair devkit-remote from the laptop's Bluetooth settings, then join the WiFi devkit-remote on your phone"
+  },
+  {
+   "id": "03-tic-tac-toe",
+   "title": "Tic-tac-toe with a short memory",
+   "chapter": "chapters/03-tic-tac-toe-with-a-short-memory",
+   "sketch": "chapters/03-tic-tac-toe-with-a-short-memory/src/xo",
+   "description": "Two phones, rooms by code, the board as referee. Classic, or vanishing: three marks each, the oldest disappears.",
+   "wifi": "devkit-xo",
+   "partition": "default",
+   "after": "Join the WiFi devkit-xo and open http://192.168.4.1"
+  },
+  {
+   "id": "04-hide-the-board",
+   "title": "Hide the board",
+   "chapter": "chapters/04-hide-the-board",
+   "sketch": "chapters/04-hide-the-board/src/hide",
+   "description": "A hot-and-cold hunt for the board itself: each phone's meter warms as the board hears it louder. Press BOOT to claim it.",
+   "wifi": "devkit-hide",
+   "partition": "default",
+   "after": "Move the board to a power bank, then join the WiFi devkit-hide and open http://192.168.4.1"
+  },
+  {
+   "id": "05-dots-and-boxes",
+   "title": "Dots and boxes",
+   "chapter": "chapters/05-dots-and-boxes",
+   "sketch": "chapters/05-dots-and-boxes/src/boxes",
+   "description": "Two to four players, 4\u00d74, 6\u00d76 or 9\u00d79. Close a box and you go again; the board keeps score.",
+   "wifi": "devkit-boxes",
+   "partition": "default",
+   "after": "Join the WiFi devkit-boxes and open http://192.168.4.1"
+  },
+  {
+   "id": "06-mirror",
+   "title": "A mirror that knows the day",
+   "chapter": "chapters/06-a-mirror-that-knows-the-day",
+   "sketch": "chapters/06-a-mirror-that-knows-the-day/src/mirror",
+   "description": "A smart-mirror screen for any tablet, phone or laptop: clock, weather, air, headlines, on this day. White on black by day, black on white at night.",
+   "wifi": "your home WiFi",
+   "wifi_setup": true,
+   "host": "mirror",
+   "partition": "default",
+   "after": "Connect it to your WiFi below, then open http://mirror.local on any screen"
+  },
+  {
+   "id": "07-drop",
+   "title": "Drop a file, pick it up",
+   "chapter": "chapters/07-drop-a-file-pick-it-up",
+   "sketch": "chapters/07-drop-a-file-pick-it-up/src/drop",
+   "description": "Send a file of any size from one device to another through the board, which keeps none of it. Plus shared text notes that clear themselves after a day.",
+   "wifi": "devkit-drop",
+   "wifi_setup": true,
+   "host": "drop",
+   "partition": "default",
+   "after": "Open http://drop.local on both devices (or join devkit-drop if you skip the WiFi step)"
+  },
+  {
+   "id": "08-ludo",
+   "title": "Ludo",
+   "chapter": "chapters/08-ludo",
+   "sketch": "chapters/08-ludo/src/ludo",
+   "description": "The game everyone knows, for 2-4 phones, refereed by the board. Classic or quick, a turn clock, reaction emojis, and a spectator view. Home WiFi or its own network.",
+   "wifi": "devkit-ludo",
+   "wifi_setup": true,
+   "host": "ludo",
+   "partition": "default",
+   "after": "Open http://ludo.local on each phone (or join devkit-ludo if you skip the WiFi step)"
+  },
+  {
+   "id": "09-pet",
+   "title": "A pet that lives on the WiFi",
+   "chapter": "chapters/09-a-pet-that-lives-on-the-wifi",
+   "sketch": "chapters/09-a-pet-that-lives-on-the-wifi/src/pet",
+   "description": "A border collie puppy, kitten, bunny, fox kit or panda cub that lives on the board and sits on your computer screen, over any app, wherever you put it, now and then walking off to another computer. Look after it from a phone.",
+   "wifi": "devkit-pet",
+   "wifi_setup": true,
+   "host": "pet",
+   "partition": "default",
+   "after": "Open http://pet.local on your phone to adopt it, then add each computer with the one-line command shown there"
+  },
+  {
+   "id": "10-scan",
+   "title": "Who's on my WiFi",
+   "chapter": "chapters/10-whos-on-my-wifi",
+   "sketch": "chapters/10-whos-on-my-wifi/src/scanner",
+   "description": "A network scanner on the board, like Angry IP Scanner: every device on your WiFi with its maker, name, speed and open ports, a live latency graph, new-device alerts, Wake-on-LAN, CSV export, and messages to your computers.",
+   "wifi": "devkit-scan",
+   "wifi_setup": true,
+   "host": "scan",
+   "partition": "min_spiffs",
+   "after": "Open http://scan.local on your phone; the first scan takes about 20 seconds"
+  },
+  {
+   "id": "11-tambola",
+   "title": "Tambola",
+   "chapter": "chapters/11-tambola",
+   "sketch": "chapters/11-tambola/src/tambola",
+   "description": "Tambola (Housie) for the whole room: the board makes proper tickets, calls the numbers in English or Hindi, and checks every claim. Up to 30 phones, plus a big caller screen for the TV.",
+   "wifi": "devkit-tambola",
+   "wifi_setup": true,
+   "host": "tambola",
+   "partition": "default",
+   "after": "Open http://tambola.local on your phone and start a game; open the caller screen on a TV or laptop"
+  },
+  {
+   "id": "12-talk",
+   "title": "Talk across languages",
+   "chapter": "chapters/12-talk",
+   "sketch": "chapters/12-talk/src/talk",
+   "description": "Everyone in the room speaks and reads in their own language, in 25 languages from Hindi and Tamil to Japanese. Phones listen, translate and speak; the board keeps the room, with live captions for a TV.",
+   "wifi": "devkit-talk",
+   "wifi_setup": true,
+   "host": "talk",
+   "partition": "default",
+   "after": "Open https://talk.local on your phone and accept the 'not private' warning once (the board made its own certificate). For captions on a TV, open http://talk.local/#tv=CODE"
+  },
+  {
+   "id": "13-clip",
+   "title": "One clipboard",
+   "chapter": "chapters/13-clipboard",
+   "sketch": "chapters/13-clipboard/src/clip",
+   "description": "Copy on one device, paste on another: computers sync by themselves, phones in one tap. History, pins, one-time items and a hotkey picker. End-to-end encrypted: the board never sees your clipboard.",
+   "wifi": "devkit-clip",
+   "wifi_setup": true,
+   "host": "clip",
+   "partition": "default",
+   "after": "On each computer run: curl -fsSL http://clip.local/i | sh  (Windows: irm http://clip.local/i.ps1 | iex). On phones open https://clip.local"
+  },
+  {
+   "id": "14-noads",
+   "title": "No ads on this WiFi",
+   "chapter": "chapters/14-noads",
+   "sketch": "chapters/14-noads/src/noads",
+   "description": "An ad blocker for every phone and laptop: join the board's NoAds WiFi and ~180,000 ad and tracker addresses go nowhere. Dashboard, pause, your own lists.",
+   "wifi_setup": true,
+   "host": "noads",
+   "wifi": "your home WiFi, then NoAds",
+   "partition": "no_ota",
+   "after": "Open http://noads.local for the NoAds password, then join NoAds on your phones"
+  },
+  {
+   "id": "15-air",
+   "title": "AirController",
+   "chapter": "chapters/15-air",
+   "sketch": "chapters/15-air/src/pad",
+   "description": "Turn your phone into a build-your-own game controller for any PC. The board is a Bluetooth keyboard+mouse+gamepad; design your layout, map keys, and play. No driver, no app.",
+   "wifi": "your home WiFi",
+   "wifi_setup": true,
+   "host": "air",
+   "partition": "no_ota",
+   "after": "Pair \"AirController\" in the PC's Bluetooth settings, then open http://air.local on your phone"
+  },
+  {
+   "id": "21-reaction",
+   "title": "Reaction",
+   "chapter": "chapters/21-reaction",
+   "sketch": "chapters/21-reaction/src/reaction",
+   "description": "Press BOOT when the blue LED lights. The board times you to the millisecond and keeps a top ten.",
+   "wifi": "devkit-react",
+   "wifi_setup": true,
+   "host": "react",
+   "partition": "default",
+   "after": "Open http://react.local, or just press BOOT on the board"
+  },
+  {
+   "id": "22-tapwar",
+   "title": "Tap War",
+   "chapter": "chapters/22-tapwar",
+   "sketch": "chapters/22-tapwar/src/tapwar",
+   "description": "A tug-of-war party game on the board's own WiFi. Two teams mash their phones to drag the rope; the whole screen leans toward whoever's winning. No internet, no app.",
+   "wifi": "TapWar",
+   "partition": "default",
+   "after": "Join the WiFi TapWar and the game opens (or http://192.168.4.1). Add #tv on a laptop or TV for the big screen."
+  },
+  {
+   "id": "23-draw",
+   "title": "Draw & Guess",
+   "chapter": "chapters/23-draw",
+   "sketch": "chapters/23-draw/src/draw",
+   "description": "A local skribbl on the board's own WiFi. One player draws a secret word and it appears live on every phone; everyone else races to guess. No internet, no app.",
+   "wifi": "DrawGuess",
+   "partition": "default",
+   "after": "Join the WiFi DrawGuess and the game opens (or http://192.168.4.1). Add #tv on a laptop or TV for the big shared screen."
+  }
+ ],
+ "devices": [
+  {
+   "id": "esp32",
+   "name": "ESP32 (DevKit V1)",
+   "fqbn": "esp32:esp32:esp32",
+   "chip": "ESP32",
+   "tested": true
+  }
+ ]
 }
