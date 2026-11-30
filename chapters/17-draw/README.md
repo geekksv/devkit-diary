@@ -1,4 +1,4 @@
-# 23 · Draw & Guess
+# 17 · Draw & Guess
 
 > **Needs:** one ESP32 DevKit V1 and the phones in the room. A laptop or TV for the big screen is
 > nice, not needed. No internet, no router, no app.
@@ -97,4 +97,4 @@ together the ESP32's own network carries smoothly, and how the drawing lag feels
 - The captive-portal trick (own AP + a tiny DNS server so the page pops up on joining), as in
   chapter 1.
 - The incremental "what's new since N" relay, as in the live-list chapters.
-- Chapters 8, 11 and 22 for the lobby, turns and per-round state.
+- Chapters 8, 11 and 16 for the lobby, turns and per-round state.

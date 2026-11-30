@@ -171,32 +171,20 @@
    "after": "Pair \"AirController\" in the PC's Bluetooth settings, then open http://air.local on your phone"
   },
   {
-   "id": "21-reaction",
-   "title": "Reaction",
-   "chapter": "chapters/21-reaction",
-   "sketch": "chapters/21-reaction/src/reaction",
-   "description": "Press BOOT when the blue LED lights. The board times you to the millisecond and keeps a top ten.",
-   "wifi": "devkit-react",
-   "wifi_setup": true,
-   "host": "react",
-   "partition": "default",
-   "after": "Open http://react.local, or just press BOOT on the board"
-  },
-  {
-   "id": "22-tapwar",
+   "id": "16-tapwar",
    "title": "Tap War",
-   "chapter": "chapters/22-tapwar",
-   "sketch": "chapters/22-tapwar/src/tapwar",
+   "chapter": "chapters/16-tapwar",
+   "sketch": "chapters/16-tapwar/src/tapwar",
    "description": "A tug-of-war party game on the board's own WiFi. Two teams mash their phones to drag the rope; the whole screen leans toward whoever's winning. No internet, no app.",
    "wifi": "TapWar",
    "partition": "default",
    "after": "Join the WiFi TapWar and the game opens (or http://192.168.4.1). Add #tv on a laptop or TV for the big screen."
   },
   {
-   "id": "23-draw",
+   "id": "17-draw",
    "title": "Draw & Guess",
-   "chapter": "chapters/23-draw",
-   "sketch": "chapters/23-draw/src/draw",
+   "chapter": "chapters/17-draw",
+   "sketch": "chapters/17-draw/src/draw",
    "description": "A local skribbl on the board's own WiFi. One player draws a secret word and it appears live on every phone; everyone else races to guess. No internet, no app.",
    "wifi": "DrawGuess",
    "partition": "default",

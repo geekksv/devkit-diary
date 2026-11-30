@@ -1,4 +1,4 @@
-# 22 · Tap War
+# 16 · Tap War
 
 > **Needs:** one ESP32 DevKit V1 and the phones in the room. A laptop or TV for the big screen is
 > nice, not needed. No internet, no router, no app.
