@@ -189,6 +189,18 @@
    "wifi": "DrawGuess",
    "partition": "default",
    "after": "Join the WiFi DrawGuess and the game opens (or http://192.168.4.1). Add #tv on a laptop or TV for the big shared screen."
+  },
+  {
+   "id": "18-morse",
+   "title": "Morse",
+   "chapter": "chapters/18-morse",
+   "sketch": "chapters/18-morse/src/morse",
+   "description": "Type and the LED blinks it in Morse. Key on BOOT and the page reads it. Practice mode keeps score.",
+   "wifi": "devkit-morse",
+   "wifi_setup": true,
+   "host": "morse",
+   "partition": "default",
+   "after": "Open http://morse.local"
   }
  ],
  "devices": [
