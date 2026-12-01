@@ -201,6 +201,18 @@
    "host": "remote",
    "partition": "default",
    "after": "Join the board's WiFi and open the secure page (https://192.168.4.1)"
+  },
+  {
+   "id": "19-seen",
+   "title": "What the WiFi Sees",
+   "chapter": "chapters/19-what-the-wifi-sees",
+   "sketch": "chapters/19-what-the-wifi-sees/src/watch",
+   "description": "The board becomes the gateway and DNS server for its WiFi, then shows you honestly what that reveals: which apps each device talks to, how many trackers it hit, and the burst of names a phone contacts the moment it joins. It sees where you go, never what you say.",
+   "wifi": "devkit-seen",
+   "wifi_setup": true,
+   "host": "seen",
+   "partition": "default",
+   "after": "Pick your home WiFi on first boot, then open http://seen.local (or http://192.168.4.1 on the board's WiFi)"
   }
  ],
  "devices": [
