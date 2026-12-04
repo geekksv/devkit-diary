@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" role="img" aria-label="Anatomy of a chapter">
+<rect width="900" height="410" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="899" height="409" fill="none" stroke="#e2e0db"/>
+<text x="32" y="38" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" letter-spacing="3">PLATE III · ANATOMY OF A CHAPTER</text>
+<rect x="210" y="66" width="240" height="300" fill="#fbfaf8" stroke="#e2e0db"/>
+<rect x="452" y="66" width="240" height="300" fill="#fbfaf8" stroke="#e2e0db"/>
+<path d="M451 66 L451 366" stroke="#5c6470" stroke-width="1" opacity="0.6"/>
+<text x="230" y="100" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="13" font-weight="700">7 · Drop It, Catch It</text>
+<rect x="230" y="116" width="200" height="40" rx="3" fill="none" stroke="#9a5b12" stroke-width="1.2"/>
+<text x="238" y="132" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">Needs: one board, two…</text>
+<text x="238" y="147" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">Status: flashed, working</text>
+<rect x="230" y="176" width="180" height="4" rx="2" fill="#e2e0db"/><rect x="230" y="187" width="194" height="4" rx="2" fill="#e2e0db"/><rect x="230" y="198" width="180" height="4" rx="2" fill="#e2e0db"/><rect x="230" y="209" width="194" height="4" rx="2" fill="#e2e0db"/><rect x="230" y="220" width="124" height="4" rx="2" fill="#e2e0db"/>
+<rect x="230" y="246" width="180" height="4" rx="2" fill="#e2e0db"/><rect x="230" y="257" width="194" height="4" rx="2" fill="#e2e0db"/><rect x="230" y="268" width="180" height="4" rx="2" fill="#e2e0db"/><rect x="230" y="279" width="194" height="4" rx="2" fill="#e2e0db"/><rect x="230" y="290" width="180" height="4" rx="2" fill="#e2e0db"/><rect x="230" y="301" width="124" height="4" rx="2" fill="#e2e0db"/>
+<rect x="230" y="318" width="200" height="26" rx="3" fill="#ffffff" stroke="#e2e0db"/>
+<rect x="238" y="326" width="166" height="4" rx="2" fill="#e2e0db"/><rect x="238" y="334" width="114" height="4" rx="2" fill="#e2e0db"/>
+<path d="M202 136 L180 136 L170 108" stroke="#9a5b12" fill="none" stroke-width="1"/>
+<text x="166" y="112" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700" text-anchor="end">Needs · Status</text>
+<text x="166" y="126" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="end">first, and honest</text>
+<path d="M202 196 L180 196 L170 196" stroke="#9a5b12" fill="none" stroke-width="1"/>
+<text x="166" y="200" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700" text-anchor="end">What it does</text>
+<text x="166" y="214" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="end">the story, plainly</text>
+<path d="M202 271 L180 271 L170 280" stroke="#9a5b12" fill="none" stroke-width="1"/>
+<text x="166" y="284" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700" text-anchor="end">How it works</text>
+<text x="166" y="298" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="end">the board, underneath</text>
+<path d="M202 331 L180 331 L170 342" stroke="#9a5b12" fill="none" stroke-width="1"/>
+<text x="166" y="346" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700" text-anchor="end">Running it</text>
+<text x="166" y="360" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="end">flash, join, open</text>
+<text x="472" y="100" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">The thing worth understanding</text>
+<rect x="472" y="112" width="180" height="4" rx="2" fill="#e2e0db"/><rect x="472" y="123" width="194" height="4" rx="2" fill="#e2e0db"/><rect x="472" y="134" width="180" height="4" rx="2" fill="#e2e0db"/><rect x="472" y="145" width="124" height="4" rx="2" fill="#e2e0db"/>
+<text x="472" y="176" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">Limits · When it went wrong</text>
+<rect x="472" y="188" width="180" height="4" rx="2" fill="#e2e0db"/><rect x="472" y="199" width="194" height="4" rx="2" fill="#e2e0db"/><rect x="472" y="210" width="180" height="4" rx="2" fill="#e2e0db"/><rect x="472" y="221" width="124" height="4" rx="2" fill="#e2e0db"/>
+<text x="472" y="252" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">Verified, and not</text>
+<text x="472" y="272" fill="#9a5b12" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">✓</text>
+<rect x="488" y="268" width="160" height="4" rx="2" fill="#e2e0db"/>
+<text x="472" y="286" fill="#9a5b12" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">✓</text>
+<rect x="488" y="282" width="160" height="4" rx="2" fill="#e2e0db"/>
+<text x="472" y="300" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">…</text>
+<rect x="488" y="296" width="120" height="4" rx="2" fill="#e2e0db"/>
+<text x="472" y="332" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">Sources</text>
+<rect x="472" y="342" width="180" height="4" rx="2" fill="#e2e0db"/><rect x="472" y="350" width="124" height="4" rx="2" fill="#e2e0db"/>
+<path d="M700 96 L722 96 L732 102" stroke="#9a5b12" fill="none" stroke-width="1"/>
+<text x="736" y="106" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">The idea</text>
+<text x="736" y="120" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">the one takeaway</text>
+<path d="M700 172 L722 172 L732 178" stroke="#9a5b12" fill="none" stroke-width="1"/>
+<text x="736" y="182" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">The failures</text>
+<text x="736" y="196" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">kept, not hidden</text>
+<path d="M700 248 L722 248 L732 254" stroke="#9a5b12" fill="none" stroke-width="1"/>
+<text x="736" y="258" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">The ledger</text>
+<text x="736" y="272" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">board vs laptop</text>
+<path d="M700 328 L722 328 L732 330" stroke="#9a5b12" fill="none" stroke-width="1"/>
+<text x="736" y="334" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">Sources</text>
+<text x="736" y="348" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">where numbers came from</text>
+<text x="450.0" y="394" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" text-anchor="middle">Every chapter has the same shape, so you can read just the part you need.</text>
+</svg>
