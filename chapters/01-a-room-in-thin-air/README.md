@@ -1,4 +1,10 @@
-# 1 · A Room in Thin Air
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="1 · A Room in Thin Air">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1. Nothing else — not even a router.
 > **Status:** sketch complete, page logic tested off-hardware, first flash pending.
@@ -13,11 +19,43 @@ Joining the network opens the chat by itself, without anyone being told an addre
 
 ## How it works
 
-**`WIFI_AP` mode** makes the board the access point rather than a client. **`WebServer`** serves
-the chat as a web page, so there is nothing to install on any phone. And a **`DNSServer`
-answering every lookup with `192.168.4.1`** catches the captive-portal probe each OS sends on
-joining an unfamiliar network — so the phone decides it is behind a login page and opens the
-chat unprompted.
+Three pieces of the Arduino core, and nothing else:
+
+- **`WIFI_AP` mode** makes the board the access point rather than a client. The phones join
+  *it*; there is no router in the picture.
+- **`WebServer`** serves the chat as a web page, so there is nothing to install on any phone.
+- **`DNSServer`** answers every name lookup, for every name, with the board's own address,
+  `192.168.4.1`.
+
+The third is the one that makes the room feel like magic, and it gets the next section to
+itself.
+
+## The thing worth understanding
+
+Every phone, the moment it joins a WiFi network it does not know, checks whether the network
+reaches the internet. It looks up a well-known name — Apple's devices ask for
+`captive.apple.com`, Android and Windows have names of their own — fetches a tiny page, and
+compares the answer with what it expects. If the answer is wrong, the phone concludes it is
+behind a hotel-style sign-in page and opens that page on its own.
+
+The board exploits that check on purpose. Its DNS server lies about **every** name, so the
+check reaches the board instead of the internet; and its web server answers **every** unknown
+path with the chat. The phone gets a page where it expected the word *Success*, decides this is
+a sign-in page, and shows it. The chat opens itself.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-1-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-1-1-light.svg">
+  <img src="figures/fig-1-1-light.svg" width="860" alt="Figure 1.1 — the captive portal: the phone asks where captive.apple.com is, the board answers with its own address for every name, the phone's connectivity check gets the chat page instead of Success, and the OS opens it as a sign-in sheet.">
+</picture>
+</p>
+
+It is the same mechanism a café uses to show you its terms and conditions. Here there is
+nothing to agree to — the "sign-in page" is the whole application.
+
+> **What you learn:** that a phone joining WiFi runs a test it never tells you about, and that
+> answering every DNS question with your own address is enough to pass it on your terms.
 
 ## Identity
 
@@ -29,6 +67,14 @@ Identity now lives on the board. You pick a name once; the board checks it is un
 and returns a random 32-bit token from `esp_random()`. **Every message carries the token and
 never a name**, and the board stamps the name from its own table. No request a client can send
 posts under another name, because the protocol has no field for one.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-1-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-1-2-light.svg">
+  <img src="figures/fig-1-2-light.svg" width="860" alt="Figure 1.2 — before: each message carried a name, so a second phone could post as Asha; now: a message carries only a token, and the board looks the name up in its own table.">
+</picture>
+</p>
 
 A valid token also short-circuits `/join`, returning the name you already hold — so a hand-made
 rename request bounces, not just the UI. The token lives in `localStorage`, so a reload keeps
@@ -56,6 +102,14 @@ join. This sketch passes 8.
 phone associates and then waits for an address that never arrives — a network that looks
 connected and broken, which is worse than being told the room is full.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-1-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-1-3-light.svg">
+  <img src="figures/fig-1-3-light.svg" width="860" alt="Figure 1.3 — eight phones fill the room's eight radio slots and eight DHCP leases; a ninth phone associates but never gets an address.">
+</picture>
+</p>
+
 The roster is deliberately larger than the radio limit: a name is held for `IDLE_MS` after its
 phone stops polling, so closing a browser briefly does not hand your name to someone else.
 
@@ -76,8 +130,8 @@ weakest called out.
 Worth knowing: a phone at the edge does not disconnect cleanly. It stays associated, polling
 times out, and the page reports *lost the board* while the WiFi icon still shows connected.
 
-⚠️ The bars are radios, not people. An HTTP request carries no MAC address, so labelling them
-with names would be guesswork.
+The bars are radios, not people. An HTTP request carries no MAC address, so labelling them with
+names would be guesswork.
 
 ## Endpoints
 
@@ -103,9 +157,14 @@ limit that gives out first if the station count is raised.
 
 ## Running it
 
-Open `src/local-chat/local-chat.ino` in the Arduino IDE, choose **ESP32 Dev Module**, flash.
-`ui.h` must sit beside the `.ino`. Serial at 115200 prints the network name and address; join
-**`devkit-chat`** and the page should open by itself, or visit `http://192.168.4.1`.
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **A Room in Thin Air**, and press Flash.
+
+**From source:** open `src/local-chat/local-chat.ino` in the Arduino IDE, choose **ESP32 Dev
+Module**, and upload. `ui.h` must sit beside the `.ino`.
+
+Then join the WiFi **`devkit-chat`** on each phone. The chat should open by itself; if it does
+not, visit `http://192.168.4.1`. Serial at 115200 prints the network name and address.
 
 ## Verified, and not
 
@@ -120,3 +179,9 @@ point at which polling stutters, are both still expectations.
 - [ESP32 Wi-Fi API guide — SoftAP and `max_connection`](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi.html)
 - [`esp_wifi_ap_get_sta_list()` and `wifi_sta_info_t`](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/network/esp_wifi.html)
 - [ESP32-WROOM-32 datasheet — antenna, +20 dBm](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf)
+
+---
+
+<p align="center">
+<a href="../../README.md#contents">Contents</a> · <a href="../02-the-whole-machine-one-tap/">Chapter 2 · The Whole Machine, One Tap →</a>
+</p>

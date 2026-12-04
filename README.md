@@ -180,7 +180,7 @@ partition scheme says so near the top.
 | Board | ESP32 DevKit V1 — ESP32-WROOM-32, 30-pin |
 | Core | arduino-esp32 3.x · *exact version pinned in [HARDWARE.md](HARDWARE.md)* |
 | Flasher | every chapter prebuilt by GitHub Actions and flashed from the browser |
-| Cover & plates | drawn by `scripts/cover.py` and `scripts/plates.py`, not photographed |
+| Illustrations | the cover, plates and every chapter's figures are drawn by `scripts/` — `cover.py`, `plates.py`, `figures.py` — not photographed |
 | Count | drawn by `scripts/progress.py`, counted from `chapters/` rather than hand-kept |
 | Type | monospace throughout — a book about a dev board should not pretend otherwise |
 | Licence | MIT — take any of it |
@@ -191,6 +191,7 @@ The drawing scripts need Python and nothing else:
 python scripts/cover.py
 python scripts/progress.py
 python scripts/plates.py
+python scripts/figures.py
 ```
 
 <div align="center">

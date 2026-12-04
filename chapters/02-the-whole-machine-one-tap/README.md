@@ -1,4 +1,10 @@
-# 2 · A remote for the whole machine
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="2 · The Whole Machine, One Tap">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1. A laptop to pair it to, and a phone to drive it from.
 > **Status:** flashed and working. On the **Huge APP** partition (the default overflows — see
@@ -15,11 +21,10 @@ laptop; only the board does, and only as a keyboard the laptop already trusts.
 
 ---
 
-## What makes it different from the other chapters
+## What makes it different from chapter 1
 
-Every sketch so far was the board as a server: it made a network, something joined it, and the
-thing it served **was** the output. Chapter 1's chat room is the whole of chapter 1 on one
-screen.
+Chapter 1 was the board as a server: it made a network, something joined it, and the thing it
+served **was** the output. The chat room is the whole of chapter 1 on one screen.
 
 This one splits in half. The page the board serves to your phone is not the output — it is the
 **control surface**, the row of buttons. The output is on a different screen entirely, the
@@ -27,8 +32,9 @@ laptop's, and the board reaches it over a different radio. The first time you wa
 on your laptop because you tapped your phone, the two-radio bridge stops being a diagram and
 becomes obvious.
 
-It is also the only chapter that runs WiFi and Bluetooth together. That is not free, and the
-section on coexistence below is about the bill.
+It is also the first chapter to run WiFi and Bluetooth together — chapter 15 does it again,
+as a full game controller. That is not free, and the section on coexistence below is about the
+bill.
 
 ## How it works
 
@@ -45,6 +51,14 @@ A request lands on the board over WiFi; the board translates it to a HID report 
 over Bluetooth; the laptop's input stack treats that report as a key press. Nothing on the
 laptop can tell it apart from a key pressed on a real keyboard, because at the HID layer there
 is nothing to tell apart.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-2-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-2-1-light.svg">
+  <img src="figures/fig-2-1-light.svg" width="860" alt="Figure 2.1 — the phone sends POST /key over the board's WiFi; the board sends a HID report over Bluetooth LE to the laptop; underneath, one antenna is time-sliced between WiFi and Bluetooth.">
+</picture>
+</p>
 
 ## The thing worth understanding
 
@@ -93,9 +107,17 @@ bytes for a key, two for a media usage — with **no report-ID byte in front**.
 This is worth stating because the core's own `Server_Gamepad` example does the opposite: it
 prepends the report ID into the payload. With a single gamepad and a lenient test page that
 survives, because a byte of slop reads as a slightly-off joystick axis. A keyboard host is not
-lenient — an extra leading byte shifts the modifier into the reserved slot and the key into a
-modifier, and the press either does nothing or does the wrong thing. The sketch follows the
-spec (and the common keyboard libraries), not the example.
+lenient — an extra leading byte is read as the modifier, every byte after it shifts one slot
+along, and the press either does nothing or does the wrong thing. The sketch follows the spec
+(and the common keyboard libraries), not the example.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-2-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-2-2-light.svg">
+  <img src="figures/fig-2-2-light.svg" width="860" alt="Figure 2.2 — the eight-byte keyboard report: sent as data only, 4F in key 1 is Right Arrow; with a report ID 01 in front, the 01 is read as Left Ctrl and the key shifts to slot 2, giving Ctrl plus Right.">
+</picture>
+</p>
 
 ## Typing without a lookup table of my own
 
@@ -147,9 +169,9 @@ With it, both run, but neither gets the whole radio. In practice:
 
 - The control page feels a touch less instant than chapter 1's chat, because serving your phone
   and notifying the laptop are taking turns on the same hardware.
-- This is the **heaviest sketch in the book** for memory. The free heap at boot is printed on
-  the serial line on purpose — it is the first number to watch if the board starts rebooting
-  under load, and the one figure here that only the first flash can fill in, since it is a
+- It is one of the **heaviest sketches in the book** for memory. The free heap at boot is
+  printed on the serial line on purpose — it is the first number to watch if the board starts
+  rebooting under load, and the one figure here that only a flash can fill in, since it is a
   run-time measurement rather than something the compiler reports.
 
 An honest chapter about a board doing two things it was not quite built to do at once has to
@@ -168,17 +190,25 @@ Nothing is wrong with the code — there is simply too much of it. The Bluetooth
 (Bluedroid) and the full WiFi stack are *both* linked in, and together the binary is about
 **1.71 MB**. The board's default partition layout — "Default 4MB with spiffs" — gives the
 application only **1.31 MB**, because it reserves the rest for a second copy for over-the-air
-updates and a filesystem. Every other sketch in the book fits inside that 1.31 MB with room to
-spare. This one is the first that does not, and the reason is exactly the two-radios trick the
-chapter is about: you pay for the second stack in flash whether you like it or not.
+updates and a filesystem. Chapter 1 fits inside that with room to spare. This is the first
+chapter that does not, and the reason is exactly the two-radios trick the chapter is about: you
+pay for the second stack in flash whether you like it or not. It will not be the last —
+chapters 10, 14 and 15 each choose a different table for reasons of their own.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-2-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-2-3-light.svg">
+  <img src="figures/fig-2-3-light.svg" width="860" alt="Figure 2.3 — the 4 MB flash under two partition tables: Default gives app0 1.25 MB and the 1.71 MB sketch overflows it; Huge APP gives app0 3 MB and the 1.70 MB sketch fills 53%.">
+</picture>
+</p>
 
 The fix is a board menu, not a code change. **Tools → Partition Scheme → "Huge APP (3MB No OTA
 / 1MB SPIFFS)"** hands the application 3 MB by giving up the OTA slot this sketch was never
 going to use. With that selected the binary reports **1,695,403 bytes — 53% of 3 MB** —
 and global variables sit at 19% of RAM, leaving about 258 KB for the stacks and buffers the two
 radios need at run time. Giving up OTA is the honest trade: a remote you reflash over USB does
-not need the ability to update itself wirelessly, and chapter 14 — the over-the-air one — is
-where that slot earns its keep instead.
+not need the ability to update itself wirelessly.
 
 > **What you learn:** that "it compiled" and "it fits" are two different questions, and that the
 > partition table is a real decision, not a default to ignore.
@@ -209,10 +239,15 @@ range.
 
 ## Running it
 
-Open `src/remote/remote.ino` in the Arduino IDE, choose **ESP32 Dev Module**, and — this one
-matters here and nowhere else in the book — set **Tools → Partition Scheme → "Huge APP (3MB No
-OTA / 1MB SPIFFS)"**, or the build overflows the default partition (see above). `ui.h` must sit
-beside the `.ino`. Then:
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **The Whole Machine, One Tap**, and press Flash. The flasher already uses the
+Huge APP partition table.
+
+**From source:** open `src/remote/remote.ino` in the Arduino IDE, choose **ESP32 Dev Module**,
+and set **Tools → Partition Scheme → "Huge APP (3MB No OTA / 1MB SPIFFS)"**, or the build
+overflows the default partition (see above). `ui.h` must sit beside the `.ino`.
+
+Then:
 
 1. On the **laptop**: Bluetooth settings → add device → pick **devkit-remote**. It pairs with
    no PIN.
@@ -233,7 +268,8 @@ APP at 53% of 3 MB, both found by compiling, not guessed.
 Then it was flashed. **Confirmed on hardware:** the "just works" pairing is accepted with no
 PIN prompt, the laptop files the board under keyboards, the phone gets the page over the board's
 WiFi, and the buttons move slides, work the media keys, open a site and type onto the laptop —
-all with both radios up at once. Still an expectation: the exact **free heap at boot**, which prints on the serial line but has not been written down here yet.
+all with both radios up at once. Still an expectation: the exact **free heap at boot**, which
+prints on the serial line but has not been written down here yet.
 
 ## Sources
 
@@ -241,3 +277,9 @@ all with both radios up at once. Still an expectation: the exact **free heap at 
 - [USB HID Usage Tables — Keyboard (0x07) and Consumer (0x0C) pages](https://usb.org/document-library/hid-usage-tables-15)
 - The ESP32 Arduino core's bundled `BLEHIDDevice`, `HIDKeyboardTypes.h`, and the
   `Server_Gamepad` example it ships.
+
+---
+
+<p align="center">
+<a href="../01-a-room-in-thin-air/">← Chapter 1 · A Room in Thin Air</a> · <a href="../../README.md#contents">Contents</a> · <a href="../03-the-board-that-forgets/">Chapter 3 · The Board That Forgets →</a>
+</p>
