@@ -1,4 +1,10 @@
-# 12 · Nothing Lost in Translation
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="12 · Nothing Lost in Translation">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1, the phones in the room, and home WiFi with internet. A TV or
 > laptop for captions is nice, not needed.
@@ -61,6 +67,14 @@ Phones can't check that certificate against anyone, so they warn once. After tha
 a secure page like any other, and the microphone works. The board makes a new certificate if its
 IP address changes, so expect the warning again then.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-12-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-12-2-light.svg">
+  <img src="figures/fig-12-2-light.svg" width="860" alt="Figure 12.2 — the board makes its own certificate on first boot (ECDSA P-256 key in flash, names talk.local and its IP, serverAuth, under 825 days); phones that speak use https on port 443, screens that only read use http on port 80, and both reach the same route().">
+</picture>
+</p>
+
 **Who does the work.** The board has 520 KB of memory and no microphone, so it can't listen or
 translate. Phones can:
 - **listening:** the phone's own speech recognition, the same as its keyboard's mic button;
@@ -73,19 +87,40 @@ lines, and **every translation a phone makes**. The first phone reading Hindi tr
 message and hands the result back; every other Hindi phone, and a Hindi caption screen, gets
 it from the board.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-12-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-12-1-light.svg">
+  <img src="figures/fig-12-1-light.svg" width="860" alt="Figure 12.1 — Asha speaks Hindi and her phone sends /say; Ben's phone polls /state in English, finds no English yet, translates it itself and sends /tr; Cara's phone, also English, gets Ben's translation from the board with no second translation.">
+</picture>
+</p>
+
 **Why the board doesn't translate.** The first version did, and step 1 showed the cost: one
 secure connection out to Google takes about **55 KB** of the board's memory while it runs. With a
 Mac and an Android phone both connected over https, free memory fell to **48 KB**. Each phone's
 https connection needs about 37 KB too. Moving translation to the phones leaves all of that for
 the phones, and a room can hold any number of languages.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-12-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-12-3-light.svg">
+  <img src="figures/fig-12-3-light.svg" width="860" alt="Figure 12.3 — free memory measured in step 1: 139 KB with one phone, 102 KB with two, and 48 KB with two phones while the board itself translated.">
+</picture>
+</p>
+
 **Two doors.** The same page is on `https://talk.local` (port 443) for phones that speak, and on
 `http://talk.local` (port 80) for screens that only read, such as the TV. Reading screens get no
 warning and cost the board much less memory. Both doors answer through the same `route()`.
 
+> **What you learn:** that a phone allows the microphone only on a secure page, that a board
+> can make its own certificate to give it one, and that the work belongs where the memory is —
+> listening and translating on the phones, the room on the board.
+
 **Keeping a room light.** On the board, the first version let one phone shut everyone else out.
-Each secure connection holds **about 37 KB**, because the TLS library in this ESP32 core has fixed
-16 KB buffers each way, which a sketch can't change. So the board can keep only about three open.
+Each secure connection holds a lot of memory, because the TLS library in this ESP32 core has fixed
+16 KB buffers each way, which a sketch can't change — about **70 KB** a connection, as chapter 13
+measured with `/health`. Two fit; a third fails to set up. So the board keeps only two open.
 The page sent its requests in parallel (the poll, a message, a translation, the live line, even a
 favicon), so a single phone could open several connections at once. The log filled with
 `mbedtls_ssl_setup returned -0x7F00` (out of memory), and the second phone couldn't connect. Now:
@@ -94,15 +129,23 @@ favicon), so a single phone could open several connections at once. The log fill
 - **"Nothing new" costs a few bytes.** A phone sends the version it has. If nothing changed, the
   answer is `{"ok":true,"same":true,"v":42}`, and most polls end there.
 - **Polling follows the room:** every 0.8 s while someone is talking or listening, every 2 s
-  when the room is quiet, and every 5 s when the screen is off.
+  when the room is quiet, and every 15 s when the screen is off.
 - **The "speaking now" line** sends only the newest words, at most every 0.7 s.
 - **Stalled handshakes let go.** A handshake that stalls gives up after 5 seconds, rather than
-  holding 37 KB. (Session tickets would make reconnecting cheaper, but this ESP32 core is built
+  holding a connection's memory. (Session tickets would make reconnecting cheaper, but this ESP32 core is built
   without them on the server side, and asking for them stops the https server from starting.)
 - **A quiet log.** A browser abandoning a handshake (`-0x7780`) is normal while a phone is on the
   "not private" warning, so those lines are hidden. Instead, a line every minute shows rooms,
   people, https requests and the largest free block of memory, which is what a new secure
   connection needs.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-12-4-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-12-4-light.svg">
+  <img src="figures/fig-12-4-light.svg" width="860" alt="Figure 12.4 — the first version sent /state, /say, /tr, /live and a favicon in parallel and ran the board out of memory (-0x7F00); now every request waits in one queue on the phone, and polling slows from every 0.8 s to 2 s to 15 s as the room goes quiet.">
+</picture>
+</p>
 
 ## Endpoints
 
@@ -128,7 +171,7 @@ src/talk/talk.h         the rooms: people, messages, shared translations, live l
 src/talk/talk_page.h    the page: rooms, mic, translation, voices, captions, pass mode, tools, TV screen
 src/talk/cert.h         the board's own certificate
 src/talk/serve.h        one lock and one reply buffer for the two servers
-src/talk/wifi_setup.h, improv.h, ui.h   joining home WiFi (shared with chapters 7–11)
+src/talk/wifi_setup.h, improv.h, ui.h   joining home WiFi (shared from chapter 6 on)
 tools/talk_test.cpp     the room rules, tested on a laptop
 tools/devserver.cpp     the same rooms on a laptop, for trying it and for the end-to-end tests
 tools/mictest/          step 1: the microphone and translation test that came first
@@ -138,10 +181,10 @@ tools/mictest/          step 1: the microphone and translation test that came fi
 
 - **Internet is needed.** Phones need it to listen (most send audio to Google or Apple) and to
   translate. Without home WiFi, the board only offers `devkit-talk` to set WiFi up.
-- **Secure connections:** the board keeps up to **3** https connections open, about 37 KB each,
-  one per phone. Three phones with the mic stay connected. A fourth closes the quietest
-  connection, which reconnects cheaply on its next poll, so more phones work, with more
-  reconnecting. Screens that only read, like the TV, should use `http://`, which costs the board
+- **Secure connections:** the board keeps up to **2** https connections open, about 70 KB each,
+  one per phone. Two phones with the mic stay connected. A third closes the least recently used
+  connection, which reconnects on its next poll, and connections quiet for a few seconds close
+  by themselves, so more phones work, with more reconnecting. Screens that only read, like the TV, should use `http://`, which costs the board
   almost nothing.
 - **Rooms:** 2 at once, 10 seats each (anyone can watch without one). A room keeps about 16 KB of
   text, roughly the last 60 sentences with their translations, and the oldest go first.
@@ -156,11 +199,17 @@ tools/mictest/          step 1: the microphone and translation test that came fi
 
 ## Running it
 
-Flash **Talk across languages** from the flasher and give it your WiFi on the same page. Then
-open **https://talk.local** on a phone (or the https address printed on the flasher page). For a
-TV, open `http://talk.local/#tv=CODE`.
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **Nothing Lost in Translation**, press Flash, and give it your WiFi on the same
+page. Then open **https://talk.local** on your phone (or the https address printed on the flasher
+page) and accept the "not private" warning once. For captions on a TV, open
+`http://talk.local/#tv=CODE`.
 
-To try it on a laptop with no board:
+**From source:** open `src/talk/talk.ino` in the Arduino IDE, choose **ESP32 Dev Module** on the
+default partition, and upload. The `.h` files must sit beside the `.ino`. With no WiFi saved, the
+board offers `devkit-talk` to set it up.
+
+**On a laptop, with no board:**
 
 ```
 cd tools && c++ -std=c++17 -I../src/talk devserver.cpp -o devserver && ./devserver 8091
@@ -237,4 +286,10 @@ fixed in this version.
   serverAuth, 825 days).
 - Mbed TLS (in ESP-IDF) for making keys and certificates. ESP-IDF's `esp_https_server`.
 - Google's and MyMemory's free translation addresses, as tested above.
-- Chapters 8 and 11 for rooms, codes and seats. Chapters 7–11 for `wifi_setup.h`.
+- Chapters 3, 8 and 11 for rooms, codes and seats. Chapter 6 for `wifi_setup.h`.
+
+---
+
+<p align="center">
+<a href="../11-tambola-for-a-full-house/">← Chapter 11 · Tambola for a Full House</a> · <a href="../../README.md#contents">Contents</a> · <a href="../13-copy-here-paste-there/">Chapter 13 · Copy Here, Paste There →</a>
+</p>
