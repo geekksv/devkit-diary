@@ -94,8 +94,9 @@ def opener(n, title, tagline, picto, t):
     tx = 48 + 62 * len(str(n)) + 24
     o.append(text(tx, 122, title, t, "ink", 30, "700", spacing=-0.5))
     o.append(f'<path d="M{tx} 140 L{tx + 120} 140" stroke="{t["accent"]}" stroke-width="2.5"/>')
-    o.append(text(tx, 172, tagline, t, "mute", 13))
-    o.append(picto(t))
+    # Grouped so other renderings (the flipbook) can lift the tagline and frame the picture alone.
+    o.append(f'<g class="tagline">{text(tx, 172, tagline, t, "mute", 13)}</g>')
+    o.append(f'<g class="picto">{picto(t)}</g>')
     o.append("</svg>")
     return "\n".join(o)
 
