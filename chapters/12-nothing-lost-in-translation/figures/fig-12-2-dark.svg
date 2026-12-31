@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="Figure 12.2 — The mic needs https, so the board makes its own certificate. Screens that only read use the http door.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#e8a33d"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8b949e"/></marker></defs>
+<rect width="900" height="380" fill="#0d1117"/>
+<rect x="0.5" y="0.5" width="899" height="379" fill="none" stroke="#232b36"/>
+<text x="32" y="36" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" letter-spacing="3">FIGURE 12.2</text>
+<path d="M32 340 L868 340" stroke="#232b36"/>
+<text x="32" y="362" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">The mic needs https, so the board makes its own certificate. Screens that only read use the http door.</text>
+<rect x="40" y="66" width="236" height="214" rx="6" fill="#11161d" stroke="#e8a33d" stroke-width="1.2"/>
+<text x="56" y="90" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" letter-spacing="1">MADE ON FIRST BOOT · cert.h</text>
+<text x="56" y="118" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">key</text>
+<text x="110" y="118" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">ECDSA P-256, kept in flash</text>
+<text x="110" y="140" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">different on every board</text>
+<text x="56" y="162" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">names</text>
+<text x="110" y="162" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">talk.local + the board's IP</text>
+<text x="56" y="184" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">use</text>
+<text x="110" y="184" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">serverAuth</text>
+<text x="56" y="206" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">valid</text>
+<text x="110" y="206" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">under 825 days</text>
+<text x="110" y="228" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">(iPhones refuse longer)</text>
+<text x="56" y="262" fill="#e8a33d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">new IP → new certificate</text>
+<rect x="330" y="78" width="30" height="52" rx="5" fill="#11161d" stroke="#8b949e" stroke-width="1.3"/><rect x="333" y="84" width="24" height="39" rx="1.5" fill="none" stroke="#232b36" stroke-width="1"/><path d="M341.0 126.5 L349.0 126.5" stroke="#5a6472" stroke-width="1.3" stroke-linecap="round"/>
+<text x="345" y="146" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" text-anchor="middle">phones that speak</text>
+<g transform="translate(308 196) scale(0.85)"><rect x="8" y="0" width="72" height="46" rx="3" fill="#11161d" stroke="#8b949e" stroke-width="1.3"/><rect x="13" y="5" width="62" height="36" fill="none" stroke="#232b36" stroke-width="1"/><path d="M0 54 L88 54 L80 46 L8 46 Z" fill="#11161d" stroke="#8b949e" stroke-width="1.3" stroke-linejoin="round"/></g>
+<text x="345" y="262" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" text-anchor="middle">screens that only read</text>
+<rect x="430" y="84" width="196" height="42" rx="4" fill="#11161d" stroke="#e8a33d" stroke-width="1.2"/>
+<text x="528" y="102" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700" text-anchor="middle">https://talk.local :443</text>
+<text x="528" y="117" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="middle">esp_https_server · mic allowed</text>
+<rect x="430" y="200" width="196" height="42" rx="4" fill="#11161d" stroke="#232b36" stroke-width="1.2"/>
+<text x="528" y="218" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700" text-anchor="middle">http://talk.local :80</text>
+<text x="528" y="233" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="middle">WebServer · no warning</text>
+<path d="M366 104 L424 104" stroke="#e8a33d" stroke-width="1.4" fill="none" marker-end="url(#ah)"/>
+<path d="M386 220 L424 220" stroke="#8b949e" stroke-width="1.4" fill="none" marker-end="url(#am)"/>
+<rect x="700" y="136" width="160" height="56" rx="4" fill="#11161d" stroke="#e8a33d" stroke-width="1.2"/>
+<text x="780" y="158" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="12" font-weight="700" text-anchor="middle">route()</text>
+<text x="780" y="176" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="middle">one lock, one reply</text>
+<path d="M626 105 L696 152" stroke="#e8a33d" stroke-width="1.4" fill="none" marker-end="url(#ah)"/>
+<path d="M626 221 L696 178" stroke="#8b949e" stroke-width="1.4" fill="none" marker-end="url(#am)"/>
+<text x="780" y="214" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="middle">serve.h</text>
+<text x="330" y="306" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">The phone warns once (&quot;not private&quot;): nobody vouches for the certificate.</text>
+<text x="330" y="322" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">After that, the page is a secure page and the microphone works.</text>
+</svg>
