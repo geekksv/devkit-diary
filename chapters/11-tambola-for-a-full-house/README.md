@@ -1,4 +1,10 @@
-# 11 · Tambola for a Full House
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="11 · Tambola for a Full House">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1 and the phones in the room. A laptop or TV for the caller screen
 > is nice, not needed.
@@ -38,6 +44,14 @@ English, with the traditional calls, or in **Hindi**.
 - They come in **strips of six** that use every number from 1 to 90 exactly once, as in printed
   books. All your tickets come from one strip, so two of them never share a number.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-11-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-11-2-light.svg">
+  <img src="figures/fig-11-2-light.svg" width="860" alt="Figure 11.2 — an example ticket, 3 rows by 9 columns with 5 numbers a row, and the numbers each prize needs: any five for Early Five, a whole row for a line, the first and last of the top and bottom rows for Four corners, all fifteen for Full House; with the points for each.">
+</picture>
+</p>
+
 **Claims and the two modes:**
 - **Friendly**, for kids and mixed ages: called numbers glow on your tickets, *Mark called
   numbers for me* can mark them for you, and Claim only lights up when you really have the
@@ -52,6 +66,14 @@ English, with the traditional calls, or in **Hindi**.
   claim.
 - After the next number, the prize is closed. Points are split between those who share it.
 - The round ends 5 seconds after the last prize goes, or when all 90 have been called.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-11-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-11-3-light.svg">
+  <img src="figures/fig-11-3-light.svg" width="860" alt="Figure 11.3 — a timeline of calls: Asha claims the top line on 41 and wins, Ravi claims it on the same number and shares, the board holds the next call for at least 5 seconds, and after 7 is called Meera's claim is taken. In Strict mode a claim without the prize is a Bogey.">
+</picture>
+</p>
 
 **The caller screen:** open *Show the caller on a TV or laptop* from the lobby, or go to
 `tambola.local/#tv=CODE` on any screen. It shows:
@@ -86,6 +108,14 @@ corner:
    choice. Each number goes into the emptiest row that can still take one, so every row ends with
    exactly five.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-11-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-11-1-light.svg">
+  <img src="figures/fig-11-1-light.svg" width="860" alt="Figure 11.1 — an example strip as a grid of six tickets by nine columns, each cell holding 1 to 3 numbers; every ticket totals 15 and the columns total 9, 10 … 10, 11 — all 90 numbers once.">
+</picture>
+</p>
+
 Over 5,000 strips (30,000 tickets) in the tests, every one was valid, and the columns came out
 varied: 123,070 holding one number, 113,860 holding two and 33,070 holding three.
 
@@ -98,6 +128,10 @@ varied: 123,070 holding one number, 113,860 holding two and 33,070 holding three
 `tambola.ino` only hands it requests from the ESP32's web server. `tools/devserver.cpp` hands it
 the same requests from a laptop. So the end-to-end tests below run against the board's own rules,
 not a copy of them. You can also play on a laptop without flashing anything.
+
+> **What you learn:** that a fair game is a few hard rules held in one place the players cannot
+> reach — and that keeping that place free of the hardware lets a laptop test it thousands of
+> times before the board ever deals a ticket.
 
 ## Endpoints
 
@@ -122,7 +156,7 @@ All take the game code `c` and the player token `t`. Every answer is JSON.
 src/tambola/tambola.ino     the board: WiFi and the web server, nothing else
 src/tambola/tambola.h       the whole game: tickets, draw, prizes, rooms, the clock, the JSON
 src/tambola/tambola_page.h  the page: start, lobby, tickets and claims, caller screen, results, voices
-src/tambola/wifi_setup.h, improv.h, ui.h   home WiFi or its own network (shared with chapters 7–10)
+src/tambola/wifi_setup.h, improv.h, ui.h   home WiFi or its own network (from chapter 6, shared since)
 tools/tambola_test.cpp      the rules, tested on a laptop
 tools/devserver.cpp         the same game on a laptop, for trying it and for the end-to-end tests
 ```
@@ -138,11 +172,15 @@ tools/devserver.cpp         the same game on a laptop, for trying it and for the
 
 ## Running it
 
-Flash **Tambola** from the flasher and give it your WiFi on the same page. Then open
-**http://tambola.local** on a phone. Without home WiFi, join `devkit-tambola` and open
-`192.168.4.1`.
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **Tambola for a Full House**, press Flash, and give it your WiFi on the same
+page. Then open **http://tambola.local** on your phone and start a game; open the caller screen
+on a TV or laptop. Without home WiFi, join `devkit-tambola` and open `192.168.4.1`.
 
-To try it on a laptop with no board:
+**From source:** open `src/tambola/tambola.ino` in the Arduino IDE, choose **ESP32 Dev
+Module** (default partition), and upload. The `.h` files must sit beside the `.ino`.
+
+**On a laptop, with no board:**
 
 ```
 cd tools && c++ -std=c++17 -I../src/tambola devserver.cpp -o devserver && ./devserver 8090
@@ -200,4 +238,10 @@ seven automated phones, **11 of 11**:
   ranges, strips of six.
 - The traditional bingo/housie calls, and Hindi number words 1–90.
 - The Web Speech API (`speechSynthesis`) for the voices.
-- Chapter 8 (Ludo) for rooms, codes, seats and emoji reactions. Chapters 7–10 for `wifi_setup.h`.
+- Chapter 8 (Ludo) for rooms, codes, seats and emoji reactions. Chapter 6 for `wifi_setup.h`.
+
+---
+
+<p align="center">
+<a href="../10-who-else-is-here/">← Chapter 10 · Who Else Is Here?</a> · <a href="../../README.md#contents">Contents</a> · <a href="../12-nothing-lost-in-translation/">Chapter 12 · Nothing Lost in Translation →</a>
+</p>
