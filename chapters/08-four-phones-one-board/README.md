@@ -1,4 +1,10 @@
-# 8 · Four Phones, One Board
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="8 · Four Phones, One Board">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1, and two to four phones to play (plus any number to watch).
 > **Status:** flashed and played on a real board with real phones. The rule engine is tested on a
@@ -62,6 +68,14 @@ square; a base, a home column and the centre are private, so no cross-player com
 needed there. The page draws the board from exactly these numbers, using the same ring mapping,
 so what you see and what the referee computes can never drift apart.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-8-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-8-2-light.svg">
+  <img src="figures/fig-8-2-light.svg" width="860" alt="Figure 8.2 — the 52-square ring with the four start squares at 0, 13, 26 and 39 and the four stars at 8, 21, 34 and 47; beside it, a token's progress: 0 in base, 1 to 51 on the ring, 52 to 56 in its home column, 57 home.">
+</picture>
+</p>
+
 ## The thing worth understanding
 
 **A board game is only fair if one referee owns the dice and the rules.**
@@ -72,6 +86,14 @@ further than the die allows, out of base without a six, or onto a safe square to
 A phone holds no game state at all; it just draws what the board sends and sends back "roll" or
 "move 2." So the game can't be cheated by a edited page or a forged request, because nothing
 a phone claims is trusted — only what the referee computes.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-8-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-8-1-light.svg">
+  <img src="figures/fig-8-1-light.svg" width="860" alt="Figure 8.1 — a phone sends POST /roll with no number; the board rolls 1 + esp_random() % 6 and works out the legal moves; every phone and watcher gets the same state; POST /move k=2 is checked against the legal list, and a forged move is refused.">
+</picture>
+</p>
 
 > **What you learn:** why every online board game is an *authoritative server* with thin
 > clients, and how much of "the rules" is really "the server refusing illegal requests."
@@ -102,6 +124,14 @@ with one out — a real choice — a stacked pair, two apart, the exact last rol
 across twenty thousand more full games with every one-choice turn auto-played: all finished,
 every move legal. About a third of all rolls turn out to be one-choice, so that's a third less
 tapping.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-8-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-8-3-light.svg">
+  <img src="figures/fig-8-3-light.svg" width="860" alt="Figure 8.3 — the 25-second turn clock, white, then amber under 10 seconds and red under 5; at zero the board rolls if needed and moves, preferring to finish a token, then a capture, then the furthest-along token; a roll with only one real choice plays itself about a second later.">
+</picture>
+</p>
 
 ## The page
 
@@ -178,11 +208,13 @@ Like the file drop, Ludo uses `wifi_setup.h` so it runs on your home WiFi **or**
 
 ## Running it
 
-**From the flasher:** choose *Ludo*, *Flash*, then either use the WiFi card for your home network
-or skip it and join `devkit-ludo`.
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **Four Phones, One Board**, and press Flash. Either give it your home WiFi in
+the flasher's WiFi card and open `http://ludo.local` on each phone, or skip that step and join
+`devkit-ludo`.
 
-**From the Arduino IDE:** open `src/ludo/ludo.ino`, choose **ESP32 Dev Module**, default
-partition; every `.h` sits beside the `.ino`.
+**From source:** open `src/ludo/ludo.ino` in the Arduino IDE, choose **ESP32 Dev Module**,
+default partition; every `.h` sits beside the `.ino`.
 
 Then open the page on two to four phones, create a room, and start. Put it on a laptop or TV with
 **watch** to follow along.
@@ -215,3 +247,9 @@ a TV.
 
 - The ESP32 Arduino core's `WebServer` and `esp_random()`.
 - Chapters 3 and 5 for rooms and the turn clock; chapter 7 for the dual-network `wifi_setup.h`.
+
+---
+
+<p align="center">
+<a href="../07-drop-it-catch-it/">← Chapter 7 · Drop It, Catch It</a> · <a href="../../README.md#contents">Contents</a> · <a href="../09-a-pet-made-of-wifi/">Chapter 9 · A Pet Made of WiFi →</a>
+</p>
