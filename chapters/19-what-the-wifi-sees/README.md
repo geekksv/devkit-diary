@@ -1,4 +1,10 @@
-# 19 · What the WiFi Sees
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="19 · What the WiFi Sees">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1 and your home WiFi (to pass the devices through to the internet).
 > No app.
@@ -26,9 +32,25 @@ your internet provider can see about you, handed back to you plainly.
   `●●●●` on purpose. There is **no** keystroke or message capture here, and over https there couldn't
   be — only the names leak.
 
-## Using it
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-19-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-19-1-light.svg">
+  <img src="figures/fig-19-1-light.svg" width="860" alt="Figure 19.1 — two lanes through the board: a phone's DNS question for scontent.cdninstagram.com arrives in the clear and is forwarded to 1.1.1.1 or 8.8.8.8, while the https contents pass through the gateway unreadable; the one added line, seen(device, name), turns the questions into the log.">
+</picture>
+</p>
 
-1. Flash **What the WiFi Sees**. On first boot it serves a tiny setup page (`seen.local` or its own
+## Running it
+
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **What the WiFi Sees**, and press Flash (default partition).
+
+**From source:** open `src/watch/watch.ino` in the Arduino IDE, choose **ESP32 Dev Module**, and
+upload with the default partition scheme. The other files in `src/watch/` must sit beside it.
+
+Then:
+
+1. On first boot it serves a tiny setup page (`seen.local` or its own
    `devkit-seen` network) to pick your home WiFi.
 2. It then makes a WiFi called **devkit-seen** and routes it to the internet. Join it from a phone.
 3. Open the dashboard at **http://seen.local** (or **http://192.168.4.1** on its WiFi) from any
@@ -48,10 +70,30 @@ every question, `seen(device, name)`.
 track you (`doubleclick.net`, `google-analytics.com`). The matching is label-exact, so
 `evilgoogle.com` is never mistaken for Google; anything unknown is grouped by its registrable domain.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-19-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-19-2-light.svg">
+  <img src="figures/fig-19-2-light.svg" width="860" alt="Figure 19.2 — names becoming apps: scontent.cdninstagram.com becomes Instagram, r4---sn.googlevideo.com becomes YouTube, stats.g.doubleclick.net and settings.crashlytics.com are flagged as trackers, evilgoogle.com does not match google.com because there is no dot before it, and a.b.example.com is grouped as example.com.">
+</picture>
+</p>
+
 **The wake-up burst.** The first thing any phone does on joining a network is phone home — a quick
 flurry of names to its maker, its apps, and their trackers, before you've touched anything. The
 dashboard captures the names in a device's first 30 seconds, which is often the most revealing list
 on the page.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-19-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-19-3-light.svg">
+  <img src="figures/fig-19-3-light.svg" width="860" alt="Figure 19.3 — a timeline of example lookups from one device: the ten apps reached in the first 30 seconds, trackers among them, form its wake-up burst; a YouTube lookup at 34 seconds falls outside the window.">
+</picture>
+</p>
+
+> **What you learn:** that a network which answers your device's DNS questions learns where you go
+> without reading a single byte of what you say — and that it is the same view a café WiFi, a
+> router or an internet provider already has.
 
 ## Endpoints
 
@@ -95,3 +137,9 @@ addition is the model, which is what the tests cover.)
   blocker chapter's (chapter 14).
 - The app-and-tracker domain names follow public lists like HaGeZi's, reduced to a small built-in
   table for teaching.
+
+---
+
+<p align="center">
+<a href="../18-your-phone-across-the-room/">← Chapter 18 · Your Phone, Across the Room</a> · <a href="../../README.md#contents">Contents</a> · <a href="../../README.md">Back to the beginning →</a>
+</p>
