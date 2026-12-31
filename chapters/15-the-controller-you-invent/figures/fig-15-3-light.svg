@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="Figure 15.3 — A held key is only safe if its release arrives. The board lets go of everything at every edge.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#9a5b12"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5c6470"/></marker></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="899" height="329" fill="none" stroke="#e2e0db"/>
+<text x="32" y="36" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" letter-spacing="3">FIGURE 15.3</text>
+<path d="M32 290 L868 290" stroke="#e2e0db"/>
+<text x="32" y="312" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">A held key is only safe if its release arrives. The board lets go of everything at every edge.</text>
+<text x="48" y="70" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700" letter-spacing="1">WITHOUT A SAFETY NET</text>
+<path d="M70 110 L830 110" stroke="#e2e0db" stroke-width="1.2"/>
+<rect x="110" y="101" width="720" height="18" rx="3" fill="#9a5b12" opacity="0.25"/>
+<text x="110" y="94" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">k 26 1 — W down</text>
+<text x="370" y="140" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">the touch is lost — the 'up' never comes</text>
+<path d="M370 98 L370 122" stroke="#9aa1ab" stroke-dasharray="2 3"/>
+<text x="830" y="94" fill="#9a5b12" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" text-anchor="end">W still held on the PC</text>
+<text x="48" y="182" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700" letter-spacing="1">WHERE THE BOARD RELEASES EVERYTHING</text>
+<rect x="48" y="196" width="196" height="54" rx="4" fill="#fbfaf8" stroke="#9a5b12" stroke-width="1.2"/>
+<text x="60" y="218" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">PC connects</text>
+<text x="60" y="236" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9">Bluetooth link comes up</text>
+<rect x="252" y="196" width="196" height="54" rx="4" fill="#fbfaf8" stroke="#9a5b12" stroke-width="1.2"/>
+<text x="264" y="218" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">page loads</text>
+<text x="264" y="236" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9">each WebSocket handshake</text>
+<rect x="456" y="196" width="196" height="54" rx="4" fill="#fbfaf8" stroke="#9a5b12" stroke-width="1.2"/>
+<text x="468" y="218" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">page hidden</text>
+<text x="468" y="236" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9">the page sends x</text>
+<rect x="660" y="196" width="196" height="54" rx="4" fill="#fbfaf8" stroke="#9a5b12" stroke-width="1.2"/>
+<text x="672" y="218" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">socket closes</text>
+<text x="672" y="236" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9">the page calls GET /release</text>
+</svg>
