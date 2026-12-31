@@ -83,6 +83,13 @@ int main() {
   s = call("/poll", {{{"id", "1"}}}, now + 900);
   CHECK(has(s, "\"action\":\"popup\"") && has(s, "Dinner is \\\"ready\\\"!"));
 
+  // The dashboard's camera buttons: "camera" (arg "mic" for sound too) and "stopcam" must reach
+  // the phone, or its startCam() never runs.
+  CHECK(!has(call("/cmd", {{{"id", "1"}, {"action", "camera"}, {"arg", "mic"}}}, now + 850), "\"err\""));
+  CHECK(!has(call("/cmd", {{{"id", "1"}, {"action", "stopcam"}}}, now + 860), "\"err\""));
+  s = call("/poll", {{{"id", "1"}}}, now + 870);
+  CHECK(has(s, "\"action\":\"camera\"") && has(s, "\"arg\":\"mic\"") && has(s, "\"action\":\"stopcam\""));
+
   // The phone reports a result (a location), the dashboard shows it.
   call("/poll", {{{"id", "1"}, {"result", "28.6139, 77.2090"}}}, now + 1000);
   s = call("/state", {}, now + 1000);

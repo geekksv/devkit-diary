@@ -50,7 +50,7 @@ static const uint32_t ONLINE_MS = 8000;        // a phone quiet longer than this
 // The commands the dashboard can send. Kept as short tags; the phone knows what each means.
 struct Command {
   uint32_t id;                 // so a phone never does the same one twice
-  char action[16];             // "torch", "ring", "stop", "popup", "notify", "locate", "flash"
+  char action[16];             // "torch", "ring", … "camera", "stopcam" — see known[] in /cmd
   char arg[ARG_LEN + 1];       // popup/notify text; "on"/"off" for torch; empty otherwise
 };
 
@@ -239,7 +239,8 @@ template <class A> inline void route(const char *path, A arg, uint32_t now, Out 
   if (!strcmp(path, "/cmd")) {                   // the dashboard sends a command
     const uint32_t id = (uint32_t)strtoul(arg("id"), nullptr, 10);
     const char *action = arg("action");
-    static const char *known[] = {"torch", "ring", "stop", "popup", "notify", "locate", "flash", "vibrate"};
+    static const char *known[] = {"torch", "ring", "stop", "popup", "notify", "locate", "flash", "vibrate",
+                                  "camera", "stopcam"};  // the dashboard's camera on / off
     bool ok = false;
     for (auto k : known) ok |= !strcmp(action, k);
     if (!ok) return fail("action");
