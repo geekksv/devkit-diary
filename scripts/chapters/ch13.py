@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 13 · Copy Here, Paste There ------------------------------------------------------
+# --- chapter 13 · Shared Clipboard ------------------------------------------------------
 
 
 def lock(cx, cy, t, s=1.0, key="accent"):
@@ -30,7 +30,7 @@ def ch13_picto(t):
 
 
 def ch13_opener(t):
-    return opener(13, "Copy Here, Paste There",
+    return opener(13, "Shared Clipboard",
                   "Sealed where it was copied. The board only carries scrambled bytes.",
                   ch13_picto, t)
 

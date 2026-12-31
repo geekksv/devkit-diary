@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 7 · Drop It, Catch It ------------------------------------------------------------
+# --- chapter 7 · File Transfer ------------------------------------------------------------
 
 
 def doc(x, y, t, s=1.0, key="accent"):
@@ -28,7 +28,7 @@ def ch7_picto(t):
 
 
 def ch7_opener(t):
-    return opener(7, "Drop It, Catch It",
+    return opener(7, "File Transfer",
                   "The board is a pipe, not a shelf. Nothing stays behind.",
                   ch7_picto, t)
 

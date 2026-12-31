@@ -38,7 +38,7 @@ def ch15_picto(t):
 
 
 def ch15_opener(t):
-    return opener(15, "The Controller You Invent",
+    return opener(15, "Custom Game Controller",
                   "Draw the controller on your phone. The PC sees a real one.",
                   ch15_picto, t)
 

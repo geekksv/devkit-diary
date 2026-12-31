@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 4 · Hiding in Plain Sight --------------------------------------------------------
+# --- chapter 4 · Hot and Cold Hide-and-Seek --------------------------------------------------------
 
 # From the sketch (src/hide/hide.ino).
 FAR_DBM, NEAR_DBM, CLAIM_DBM = -90, -35, -55
@@ -37,7 +37,7 @@ def ch4_picto(t):
 
 
 def ch4_opener(t):
-    return opener(4, "Hiding in Plain Sight",
+    return opener(4, "Hot and Cold Hide-and-Seek",
                   "The board is the treasure, and its own radio is the only clue.",
                   ch4_picto, t)
 

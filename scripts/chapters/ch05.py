@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 5 · A Duel of Dots ---------------------------------------------------------------
+# --- chapter 5 · Dots and Boxes ---------------------------------------------------------------
 
 
 def dots(x0, y0, n, g, t, r=2.4, key="ink"):
@@ -50,7 +50,7 @@ def ch5_picto(t):
 
 
 def ch5_opener(t):
-    return opener(5, "A Duel of Dots",
+    return opener(5, "Dots and Boxes",
                   "Close a box, go again. One rule, and the whole game follows.",
                   ch5_picto, t)
 

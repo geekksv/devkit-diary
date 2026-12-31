@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 2 · The Whole Machine, One Tap ---------------------------------------------------
+# --- chapter 2 · Laptop Remote Control ---------------------------------------------------
 
 def ch2_picto(t):
     o = [phone(628, 92, t, 24, 42),
@@ -18,7 +18,7 @@ def ch2_picto(t):
 
 
 def ch2_opener(t):
-    return opener(2, "The Whole Machine, One Tap",
+    return opener(2, "Laptop Remote Control",
                   "WiFi in, Bluetooth out. Tap the phone; the laptop presses a key.",
                   ch2_picto, t)
 

@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 17 · Draw It, They Guess ---------------------------------------------------------
+# --- chapter 17 · Draw and Guess ---------------------------------------------------------
 #
 # Every constant here is read from src/draw/game.h and draw_page.h:
 #   MAX_OPS 1400, INK_CHUNK 260, PICK_MS 15000, ROUND_MS 75000, REVEAL_MS 4500,
@@ -39,7 +39,7 @@ def ch17_picto(t):
 
 
 def ch17_opener(t):
-    return opener(17, "Draw It, They Guess",
+    return opener(17, "Draw and Guess",
                   "One phone draws; every other phone watches the ink arrive.",
                   ch17_picto, t)
 

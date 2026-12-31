@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 18 · Your Phone, Across the Room -------------------------------------------------
+# --- chapter 18 · Phone Remote Control -------------------------------------------------
 #
 # Every constant below is read from src/remote: PHONES, QUEUE, ONLINE_MS, SIG_MAX, SIG_LEN in
 # remote.h; the poll intervals (1200 ms / 3000 ms hidden, dashboard 2000 ms, signalling 700 ms)
@@ -27,7 +27,7 @@ def ch18_picto(t):
 
 
 def ch18_opener(t):
-    return opener(18, "Your Phone, Across the Room",
+    return opener(18, "Phone Remote Control",
                   "The phone has the hardware. The board is only the bridge.",
                   ch18_picto, t)
 

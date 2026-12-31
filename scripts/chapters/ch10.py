@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, router, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 10 · Who Else Is Here? -----------------------------------------------------------
+# --- chapter 10 · WiFi Network Scanner -----------------------------------------------------------
 
 
 def ch10_picto(t):
@@ -24,7 +24,7 @@ def ch10_picto(t):
 
 
 def ch10_opener(t):
-    return opener(10, "Who Else Is Here?",
+    return opener(10, "WiFi Network Scanner",
                   "Everything on your WiFi must answer. The board asks.",
                   ch10_picto, t)
 

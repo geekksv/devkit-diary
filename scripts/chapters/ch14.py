@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, router, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 14 · The Ads Stop Here -----------------------------------------------------------
+# --- chapter 14 · Ad Blocker -----------------------------------------------------------
 
 
 def ch14_picto(t):
@@ -22,7 +22,7 @@ def ch14_picto(t):
 
 
 def ch14_opener(t):
-    return opener(14, "The Ads Stop Here",
+    return opener(14, "Ad Blocker",
                   "Ask the board where the ads are. It says nowhere.",
                   ch14_picto, t)
 

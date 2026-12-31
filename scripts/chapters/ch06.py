@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, router, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 6 · The Mirror Knows the Day -----------------------------------------------------
+# --- chapter 6 · Smart Mirror -----------------------------------------------------
 
 
 def tablet(x, y, t, w=96, h=66, label=None):
@@ -29,7 +29,7 @@ def ch6_picto(t):
 
 
 def ch6_opener(t):
-    return opener(6, "The Mirror Knows the Day",
+    return opener(6, "Smart Mirror",
                   "It reaches out — and the world floats in the glass.",
                   ch6_picto, t)
 

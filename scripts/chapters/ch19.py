@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, router, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 19 · What the WiFi Sees ----------------------------------------------------------
+# --- chapter 19 · WiFi Activity Monitor ----------------------------------------------------------
 #
 # Every constant here is from src/watch: upstream 1.1.1.1 / 8.8.8.8 on port 53 (watch.ino);
 # WAKE_MS = 30000, WAKE = 14 names, DEVICES = 12, SLOTS = 18, FEED = 24 (activity.h); the suffix
@@ -25,7 +25,7 @@ def ch19_picto(t):
 
 
 def ch19_opener(t):
-    return opener(19, "What the WiFi Sees",
+    return opener(19, "WiFi Activity Monitor",
                   "Where you go, never what you say — handed back to you.",
                   ch19_picto, t)
 

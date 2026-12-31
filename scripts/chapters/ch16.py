@@ -9,7 +9,7 @@ WIN, PULL, TAP_MIN_MS = 1000, 20, 35
 COUNTDOWN_MS, ROUND_MS, GOLDEN_MS = 3000, 30000, 2500
 FLUSH_MS, POLL_MS, POLL_TV_MS = 120, 120, 250
 
-# --- chapter 16 · Mash to Win -----------------------------------------------------------------
+# --- chapter 16 · Tug of War -----------------------------------------------------------------
 
 
 def rope(x1, x2, y, t, knot=None, width=2.2):
@@ -37,7 +37,7 @@ def ch16_picto(t):
 
 
 def ch16_opener(t):
-    return opener(16, "Mash to Win",
+    return opener(16, "Tug of War",
                   "Two teams, one rope, every thumb in the room. The board keeps score.",
                   ch16_picto, t)
 

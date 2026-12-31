@@ -26,25 +26,25 @@ ASSETS = ROOT / "assets"
 # (number, title, radios) — radios: "own" = the board's own WiFi, "home" = your home WiFi,
 # "bt" = Bluetooth. A chapter that works either way lists both.
 CHAPTERS = [
-    (1, "A Room in Thin Air", "own"),
-    (2, "The Whole Machine, One Tap", "own bt"),
-    (3, "The Board That Forgets", "own"),
-    (4, "Hiding in Plain Sight", "own"),
-    (5, "A Duel of Dots", "own"),
-    (6, "The Mirror Knows the Day", "home"),
-    (7, "Drop It, Catch It", "home own"),
-    (8, "Four Phones, One Board", "own"),
-    (9, "A Pet Made of WiFi", "home"),
-    (10, "Who Else Is Here?", "home"),
-    (11, "Tambola for a Full House", "own"),
-    (12, "Nothing Lost in Translation", "home"),
-    (13, "Copy Here, Paste There", "home"),
-    (14, "The Ads Stop Here", "home"),
-    (15, "The Controller You Invent", "home bt"),
-    (16, "Mash to Win", "own"),
-    (17, "Draw It, They Guess", "own"),
-    (18, "Your Phone, Across the Room", "own"),
-    (19, "What the WiFi Sees", "home"),
+    (1, "Offline Chat Room", "own"),
+    (2, "Laptop Remote Control", "own bt"),
+    (3, "Tic-Tac-Toe", "own"),
+    (4, "Hot and Cold Hide-and-Seek", "own"),
+    (5, "Dots and Boxes", "own"),
+    (6, "Smart Mirror", "home"),
+    (7, "File Transfer", "home own"),
+    (8, "Ludo", "own"),
+    (9, "Desktop Pet", "home"),
+    (10, "WiFi Network Scanner", "home"),
+    (11, "Tambola (Housie)", "own"),
+    (12, "Live Translator", "home"),
+    (13, "Shared Clipboard", "home"),
+    (14, "Ad Blocker", "home"),
+    (15, "Custom Game Controller", "home bt"),
+    (16, "Tug of War", "own"),
+    (17, "Draw and Guess", "own"),
+    (18, "Phone Remote Control", "own"),
+    (19, "WiFi Activity Monitor", "home"),
 ]
 
 
@@ -302,7 +302,7 @@ def plate_anatomy(theme):
     ix = lx + 20
     iw = pw - 40
     # left page: the opening
-    o.append(text(ix, py + 34, "7 · Drop It, Catch It", t, "ink", 13, "700"))
+    o.append(text(ix, py + 34, "7 · File Transfer", t, "ink", 13, "700"))
     o.append(f'<rect x="{ix}" y="{py + 50}" width="{iw}" height="40" rx="3" fill="none" '
              f'stroke="{t["accent"]}" stroke-width="1.2"/>')
     o.append(text(ix + 8, py + 66, "Needs: one board, two…", t, "mute", 10))

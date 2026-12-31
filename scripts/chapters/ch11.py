@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 11 · Tambola for a Full House ----------------------------------------------------
+# --- chapter 11 · Tambola (Housie) ----------------------------------------------------
 
 # Column ranges from tambola.h: column 1 holds 1–9, column 9 holds 80–90.
 COLS = ["1–9", "10–19", "20–29", "30–39", "40–49", "50–59", "60–69", "70–79", "80–90"]
@@ -45,7 +45,7 @@ def ch11_picto(t):
 
 
 def ch11_opener(t):
-    return opener(11, "Tambola for a Full House",
+    return opener(11, "Tambola (Housie)",
                   "The board deals the tickets, calls the numbers, and checks every claim.",
                   ch11_picto, t)
 

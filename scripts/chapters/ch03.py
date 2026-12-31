@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 3 · The Board That Forgets -------------------------------------------------------
+# --- chapter 3 · Tic-Tac-Toe -------------------------------------------------------
 
 
 def grid(x, y, t, cells, c=40, at=None, ghost=(), nxt=(), hi=()):
@@ -38,7 +38,7 @@ def ch3_picto(t):
 
 
 def ch3_opener(t):
-    return opener(3, "The Board That Forgets",
+    return opener(3, "Tic-Tac-Toe",
                   "Tic-tac-toe, refereed by a chip. Three marks each; the oldest vanishes.",
                   ch3_picto, t)
 

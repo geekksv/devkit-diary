@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 9 · A Pet Made of WiFi -----------------------------------------------------------
+# --- chapter 9 · Desktop Pet -----------------------------------------------------------
 
 
 def pet(x, y, t, s=1.0, key="accent", flip=False):
@@ -56,7 +56,7 @@ def ch9_picto(t):
 
 
 def ch9_opener(t):
-    return opener(9, "A Pet Made of WiFi",
+    return opener(9, "Desktop Pet",
                   "It lives on the board, visits your screens, and is never in two places.",
                   ch9_picto, t)
 

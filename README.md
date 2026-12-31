@@ -83,25 +83,25 @@ nineteen chapters are really about.
 
 | | Chapter | What the board does | Besides the board |
 |--:|---|---|---|
-| **1** | [A Room in Thin Air](chapters/01-a-room-in-thin-air/) | becomes a WiFi network that phones chat on — and forgets every word when unplugged | phones |
-| **2** | [The Whole Machine, One Tap](chapters/02-the-whole-machine-one-tap/) | pairs to a laptop as a Bluetooth keyboard and drives it from a phone | a laptop, a phone |
-| **3** | [The Board That Forgets](chapters/03-the-board-that-forgets/) | referees tic-tac-toe between phones, including a variant where moves vanish | phones |
-| **4** | [Hiding in Plain Sight](chapters/04-hiding-in-plain-sight/) | gets hidden in the house while phones hunt it by signal strength | a power bank, phones |
-| **5** | [A Duel of Dots](chapters/05-a-duel-of-dots/) | serves dots and boxes for two to four players | phones |
-| **6** | [The Mirror Knows the Day](chapters/06-the-mirror-knows-the-day/) | is the brain of a smart mirror — weather, air, headlines, holidays | home WiFi, any screen |
-| **7** | [Drop It, Catch It](chapters/07-drop-it-catch-it/) | sends a file between two devices with no cable, cloud or app | two devices |
-| **8** | [Four Phones, One Board](chapters/08-four-phones-one-board/) | rolls the die and rules on every move of Ludo, with spectators | phones |
-| **9** | [A Pet Made of WiFi](chapters/09-a-pet-made-of-wifi/) | keeps a desktop pet alive as it wanders from one computer to another | home WiFi, computers |
-| **10** | [Who Else Is Here?](chapters/10-who-else-is-here/) | scans your network, names every device and tells you when a new one joins | home WiFi |
-| **11** | [Tambola for a Full House](chapters/11-tambola-for-a-full-house/) | calls Tambola, deals the tickets and checks every claim | phones |
-| **12** | [Nothing Lost in Translation](chapters/12-nothing-lost-in-translation/) | holds a room where everyone speaks and reads in their own language | home WiFi, phones |
-| **13** | [Copy Here, Paste There](chapters/13-copy-here-paste-there/) | shares one encrypted clipboard across your computers and phones | home WiFi |
-| **14** | [The Ads Stop Here](chapters/14-the-ads-stop-here/) | blocks ads for every device that joins its network — nothing to install | home WiFi |
-| **15** | [The Controller You Invent](chapters/15-the-controller-you-invent/) | turns a controller you design on your phone into a real Bluetooth gamepad | home WiFi, a PC |
-| **16** | [Mash to Win](chapters/16-mash-to-win/) | runs a tug-of-war where two teams mash their phones | phones |
-| **17** | [Draw It, They Guess](chapters/17-draw-it-they-guess/) | relays one player's drawing live to everyone racing to guess it | phones |
-| **18** | [Your Phone, Across the Room](chapters/18-your-phone-across-the-room/) | serves a secure dashboard that rings, lights and sees through your own phone | your phone |
-| **19** | [What the WiFi Sees](chapters/19-what-the-wifi-sees/) | shows which apps and trackers each device reaches — names only, never contents | home WiFi |
+| **1** | [Offline Chat Room](chapters/01-offline-chat-room/) | becomes a WiFi network that phones chat on — and forgets every word when unplugged | phones |
+| **2** | [Laptop Remote Control](chapters/02-laptop-remote-control/) | pairs to a laptop as a Bluetooth keyboard and drives it from a phone | a laptop, a phone |
+| **3** | [Tic-Tac-Toe](chapters/03-tic-tac-toe/) | referees tic-tac-toe between phones, including a variant where moves vanish | phones |
+| **4** | [Hot and Cold Hide-and-Seek](chapters/04-hot-and-cold-hide-and-seek/) | gets hidden in the house while phones hunt it by signal strength | a power bank, phones |
+| **5** | [Dots and Boxes](chapters/05-dots-and-boxes/) | serves dots and boxes for two to four players | phones |
+| **6** | [Smart Mirror](chapters/06-smart-mirror/) | is the brain of a smart mirror — weather, air, headlines, holidays | home WiFi, any screen |
+| **7** | [File Transfer](chapters/07-file-transfer/) | sends a file between two devices with no cable, cloud or app | two devices |
+| **8** | [Ludo](chapters/08-ludo/) | rolls the die and rules on every move of Ludo, with spectators | phones |
+| **9** | [Desktop Pet](chapters/09-desktop-pet/) | keeps a desktop pet alive as it wanders from one computer to another | home WiFi, computers |
+| **10** | [WiFi Network Scanner](chapters/10-wifi-network-scanner/) | scans your network, names every device and tells you when a new one joins | home WiFi |
+| **11** | [Tambola (Housie)](chapters/11-tambola/) | calls Tambola, deals the tickets and checks every claim | phones |
+| **12** | [Live Translator](chapters/12-live-translator/) | holds a room where everyone speaks and reads in their own language | home WiFi, phones |
+| **13** | [Shared Clipboard](chapters/13-shared-clipboard/) | shares one encrypted clipboard across your computers and phones | home WiFi |
+| **14** | [Ad Blocker](chapters/14-ad-blocker/) | blocks ads for every device that joins its network — nothing to install | home WiFi |
+| **15** | [Custom Game Controller](chapters/15-custom-game-controller/) | turns a controller you design on your phone into a real Bluetooth gamepad | home WiFi, a PC |
+| **16** | [Tug of War](chapters/16-tug-of-war/) | runs a tug-of-war where two teams mash their phones | phones |
+| **17** | [Draw and Guess](chapters/17-draw-and-guess/) | relays one player's drawing live to everyone racing to guess it | phones |
+| **18** | [Phone Remote Control](chapters/18-phone-remote-control/) | serves a secure dashboard that rings, lights and sees through your own phone | your phone |
+| **19** | [WiFi Activity Monitor](chapters/19-wifi-activity-monitor/) | shows which apps and trackers each device reaches — names only, never contents | home WiFi |
 
 ### Three ways in
 

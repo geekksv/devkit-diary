@@ -35,7 +35,7 @@ def ch12_picto(t):
 
 
 def ch12_opener(t):
-    return opener(12, "Nothing Lost in Translation",
+    return opener(12, "Live Translator",
                   "Every phone speaks its own language. The board keeps the room.",
                   ch12_picto, t)
 

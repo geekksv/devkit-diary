@@ -4,7 +4,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 1 · A Room in Thin Air -----------------------------------------------------------
+# --- chapter 1 · Offline Chat Room -----------------------------------------------------------
 
 def ch1_picto(t):
     cx, cy = 760, 128
@@ -21,7 +21,7 @@ def ch1_picto(t):
 
 
 def ch1_opener(t):
-    return opener(1, "A Room in Thin Air",
+    return opener(1, "Offline Chat Room",
                   "The board is the network. Pull the plug and the room is gone.",
                   ch1_picto, t)
 

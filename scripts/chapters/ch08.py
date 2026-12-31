@@ -6,7 +6,7 @@ from figures import *  # noqa: F401,F403 — the shared furniture
 from plates import phone, laptop, text, icon_own, icon_bt, icon_home  # noqa: F401
 from cover import board  # noqa: F401
 
-# --- chapter 8 · Four Phones, One Board -------------------------------------------------------
+# --- chapter 8 · Ludo -------------------------------------------------------
 
 def ch8_picto(t):
     cx, cy = 760, 120
@@ -26,7 +26,7 @@ def ch8_picto(t):
 
 
 def ch8_opener(t):
-    return opener(8, "Four Phones, One Board",
+    return opener(8, "Ludo",
                   "The board rolls the die and keeps the rules. A phone only asks.",
                   ch8_picto, t)
 
