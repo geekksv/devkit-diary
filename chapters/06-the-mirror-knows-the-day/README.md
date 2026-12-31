@@ -1,4 +1,10 @@
-# 6 · The Mirror Knows the Day
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="6 · The Mirror Knows the Day">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1, your home WiFi, and any screen with a browser to be the
 > mirror — an old tablet or phone behind two-way glass, or a laptop.
@@ -20,7 +26,7 @@ city's sunrise and sunset, which the weather brings with it.
 
 ---
 
-## What makes it different from the other chapters
+## What makes it different from chapters 1–5
 
 Every chapter so far made its own network and stayed inside it. Nothing they did touched the
 internet, and nothing could: `devkit-chat`, `devkit-xo`, `devkit-boxes` are islands.
@@ -78,6 +84,14 @@ The phone page saves first and tests after the restart, on purpose. Testing the 
 spot would move the board's radio to the home network's channel, and the phone showing the
 page — joined to the board's own network on another channel — would drop off mid-answer.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-6-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-6-2-light.svg">
+  <img src="figures/fig-6-2-light.svg" width="860" alt="Figure 6.2 — two ways onto the WiFi: over the USB cable from the flasher's Connect card using Improv Serial, or from a phone on the devkit-mirror-setup network; below, one Improv packet: IMPROV, version, type, length, data, checksum.">
+</picture>
+</p>
+
 **Holding BOOT for five seconds** forgets the network, for a new router or a move.
 
 ## The thing worth understanding
@@ -90,6 +104,14 @@ the router has no idea which device on the inside an unasked-for knock is meant 
 it. That one rule shapes everything here: the board *fetches* on a schedule rather than being
 *sent* the weather, and the mirror screen *asks* the board every five seconds rather than being
 told. It is also why the mirror only works on your own WiFi, and why it is safe there.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-6-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-6-1-light.svg">
+  <img src="figures/fig-6-1-light.svg" width="860" alt="Figure 6.1 — inside your home WiFi, the mirror screen polls the board every 5 seconds and the board reaches out through the router to Open-Meteo, an RSS feed, Wikipedia, Nager.Date and NTP on their schedules; an unasked-for knock from outside is dropped at the router.">
+</picture>
+</p>
 
 > **What you learn:** why every smart device in a house polls, and why "reach it from
 > anywhere" always needs a server in the middle.
@@ -107,8 +129,8 @@ against a list of root authorities it trusts, then encrypts the conversation.
 - **One connection at a time.** A TLS session costs roughly 40 KB of RAM while it is open.
   The fetcher and the settings page's city search share one lock, so two never overlap.
 - **It costs flash.** TLS, the HTTP client and `mirror.local` naming together take the sketch
-  to **93% of the default partition** — the fullest in the book after chapter 2. It fits; it
-  does not leave much room. If it ever stops fitting, **Huge APP** (3 MB for the program,
+  to **93% of the default partition** — fuller than anything before it except chapter 2, which
+  outgrew the default altogether. It fits; it does not leave much room. If it ever stops fitting, **Huge APP** (3 MB for the program,
   no over-the-air slot) is the same trade chapter 2 makes.
 
 ## Reading answers bigger than the board
@@ -138,12 +160,28 @@ Two details that only showed up against the real responses, and are now in the r
 Feeds are requested over **HTTP/1.0** on purpose: it makes servers send the body plain, rather
 than in chunks with size markers that would otherwise land in the middle of a headline.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-6-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-6-3-light.svg">
+  <img src="figures/fig-6-3-light.svg" width="860" alt="Figure 6.3 — of each answer, only the start is read before the board hangs up: 49,203 of 132,733 bytes from Wikipedia, 24,472 of 151,917 from the Guardian, 6,455 of 16,628 from BBC World, 6,468 of 50,114 from The Hindu.">
+</picture>
+</p>
+
 ## Two cores, finally used
 
 A fetch over HTTPS can take a second or two. Done in `loop()`, the mirror page would freeze
 for that long every time. So the fetcher runs as its own task on **core 0**, beside the WiFi
 stack, and the web server stays on **core 1**. They share the fetched data through a mutex,
 so the page never reads a half-written forecast.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-6-4-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-6-4-light.svg">
+  <img src="figures/fig-6-4-light.svg" width="860" alt="Figure 6.4 — core 0 runs the WiFi stack and the fetcher task; core 1 runs loop() and the WebServer; the fetched data sits behind a lock between them, and netLock lets one TLS session run at a time.">
+</picture>
+</p>
 
 ## Day and night
 
@@ -218,11 +256,11 @@ In setup mode, `/` is the WiFi page, with `/setup/scan` and `/setup/save` behind
 
 ## Running it
 
-**From the flasher** (no Arduino IDE): open the [flasher](https://geekksv.github.io/devkit-diary/)
-in desktop Chrome or Edge, choose *A mirror that knows the day*, *Flash*, then use the *Connect
-the board to your WiFi* card that appears.
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/) in desktop
+Chrome or Edge, plug the board in, choose **The Mirror Knows the Day**, and press Flash. Then
+use the *Connect the board to your WiFi* card that appears.
 
-**From the Arduino IDE:** open `src/mirror/mirror.ino`, choose **ESP32 Dev Module**, flash. The
+**From source:** open `src/mirror/mirror.ino`, choose **ESP32 Dev Module**, flash. The
 default partition is fine. Every `.h` file must sit beside the `.ino`. Then join
 `devkit-mirror-setup` from a phone to give it your WiFi.
 
@@ -280,3 +318,9 @@ which were added after that test.
 - [Nager.Date](https://date.nager.at/Api) — public holidays.
 - The ESP32 Arduino core's `NetworkClientSecure`, `HTTPClient`, `Preferences`, `ESPmDNS`, and
   ESP-IDF's certificate bundle.
+
+---
+
+<p align="center">
+<a href="../05-a-duel-of-dots/">← Chapter 5 · A Duel of Dots</a> · <a href="../../README.md#contents">Contents</a> · <a href="../07-drop-it-catch-it/">Chapter 7 · Drop It, Catch It →</a>
+</p>
