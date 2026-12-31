@@ -5,7 +5,7 @@
 <rect x="210" y="66" width="240" height="300" fill="#fbfaf8" stroke="#e2e0db"/>
 <rect x="452" y="66" width="240" height="300" fill="#fbfaf8" stroke="#e2e0db"/>
 <path d="M451 66 L451 366" stroke="#5c6470" stroke-width="1" opacity="0.6"/>
-<text x="230" y="100" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="13" font-weight="700">7 · Drop It, Catch It</text>
+<text x="230" y="100" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="13" font-weight="700">7 · File Transfer</text>
 <rect x="230" y="116" width="200" height="40" rx="3" fill="none" stroke="#9a5b12" stroke-width="1.2"/>
 <text x="238" y="132" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">Needs: one board, two…</text>
 <text x="238" y="147" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">Status: flashed, working</text>
