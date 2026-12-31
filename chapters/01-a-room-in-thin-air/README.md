@@ -7,7 +7,8 @@
 </h1>
 
 > **Needs:** one ESP32 DevKit V1. Nothing else — not even a router.
-> **Status:** sketch complete, page logic tested off-hardware, first flash pending.
+> **Status:** flashed from the flasher and run with real phones: the chat opens by itself on
+> joining, messages cross between phones, a taken name is refused, and it holds up a room away.
 
 The board becomes the WiFi network. Phones join it and type to each other. No router, no
 internet, no account — and nothing said in the room is written anywhere, so pulling the power
@@ -171,8 +172,16 @@ not, visit `http://192.168.4.1`. Serial at 115200 prints the network name and ad
 The capacity and DHCP limits, the `wifi_sta_info_t.rssi` field, and the fact that
 `esp_random()` needs `<esp_random.h>` explicitly — it is not reachable through `Arduino.h` on
 core 3.x — were read from the installed core (3.3.11). The page's logic is tested against a stub
-board. It has not been flashed: the captive portal popping on current Android and iOS, and the
-point at which polling stutters, are both still expectations.
+board.
+
+Then it was flashed from the flasher and run with real phones. **Confirmed on hardware:**
+joining `devkit-chat` opens the chat by itself, with no address typed; messages sent on one phone
+appear on the other; a second phone asking for a name already in the room is told it is taken;
+and walking one phone into another room drops its signal bars while the chat keeps working.
+
+**Still an expectation:** the point at which polling stutters with a full room of eight phones,
+and the portal's behaviour on every OS version — it was checked on the phones at hand, not on
+each Android and iOS release.
 
 ## Sources
 
