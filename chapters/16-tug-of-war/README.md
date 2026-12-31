@@ -8,7 +8,7 @@
 
 > **Needs:** one ESP32 DevKit V1 and the phones in the room. A laptop or TV for the big screen is
 > nice, not needed. No internet, no router, no app.
-> **Status:** written and tested on a laptop — the rules (26 checks) and a full game driven end to
+> **Status:** played on the board with real phones, and tested on a laptop — the rules (26 checks) and a full game driven end to
 > end over the real web interface (two teams, a countdown, mashing, the rope reaching the line and
 > a winner). Not yet run on the board with a real crowd.
 
@@ -124,6 +124,18 @@ must sit beside the `.ino`.
   line and won.
 - The page in a browser: the lobby with both teams, and the big-screen battlefield leaning toward
   the leading colour.
+
+**On the board, with real phones:** joining **TapWar** opens the game by itself; players pick
+Red and Blue; **Start the war** counts down on every phone together; mashing pulls the rope toward
+the faster team; a golden moment appears mid-round; pulling over the line ends it at once with
+the same winner on every phone; **Play again** keeps the teams and the match score; and the
+`#tv` big screen works on a separate device.
+
+**Found on the board, and fixed:** the countdown sat on **3** and jumped straight to GO. Each
+phone asks `/state?v=N` and the board answers `"same"` until the game changes — and nothing
+changes during a countdown, so the number was drawn once and never again. The round's clock had
+the same flaw whenever nobody tapped. The page now runs both from the last `left` it was given.
+The fix is flashed; seeing **3 → 2 → 1 → GO** on phones again is still to do.
 
 **Not yet confirmed:** a real crowd on the board at once — how many phones tapping together the
 ESP32's own network handles smoothly, and how the game feels on a busy room's worth of thumbs.
