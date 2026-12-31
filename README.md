@@ -194,6 +194,14 @@ python scripts/plates.py
 python scripts/figures.py
 ```
 
+The whole book as one manuscript — the front matter and all nineteen chapters, light figures,
+no GitHub navigation — ready for Pandoc to make an EPUB or a PDF:
+
+```
+python scripts/book.py          # writes book/devkit-diary.md
+pandoc book/devkit-diary.md -o devkit-diary.epub --resource-path=.
+```
+
 <div align="center">
 <br>
 

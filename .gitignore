@@ -12,3 +12,6 @@ drafts/
 
 # the flasher site, built by workbench/build.py (published by CI, never committed)
 site/
+
+# the stitched manuscript, built by scripts/book.py
+book/
