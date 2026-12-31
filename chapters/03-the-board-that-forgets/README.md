@@ -1,4 +1,10 @@
-# 3 · The Board That Forgets
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="3 · The Board That Forgets">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1. Two phones per game — up to eight phones, four games at once.
 > **Status:** flashed and played, both variants. A phone and a tablet create and join rooms
@@ -18,7 +24,7 @@ a different game.
 
 ---
 
-## What makes it different from the other chapters
+## What makes it different from chapter 1
 
 Chapter 1's chat room is a shared log: everyone appends, everyone reads, and the order is the
 only rule. Nobody can make an *illegal* message.
@@ -72,6 +78,14 @@ with thin clients — and it is the same idea as chapter 1's token, one step fur
 token stopped you posting under someone else's name. Here it stops you playing someone else's
 turn.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-3-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-3-1-light.svg">
+  <img src="figures/fig-3-1-light.svg" width="860" alt="Figure 3.1 — a move request carries only a room code, a token and a cell; the board checks token to seat, two seated, still playing, whose turn, cell in range and cell empty, refusing with alone, over, turn, cell or taken, before it plays the move and answers with the new state.">
+</picture>
+</p>
+
 > **What you learn:** where the rules have to live in a multiplayer system, and why it is never
 > on the client.
 
@@ -100,6 +114,14 @@ about:
 So a line that *needed* the vanished mark does not count. You cannot win with a mark you no
 longer have, and — because the removed mark is still on the board while you choose — you
 cannot place onto the cell you are about to lose.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-3-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-3-2-light.svg">
+  <img src="figures/fig-3-2-light.svg" width="860" alt="Figure 3.2 — before X's seventh move X holds cells 0, 1 and 4, placed on moves 1, 3 and 5; first the oldest, cell 0, is removed; then X lands on the top-right as move 7; then the lines are checked, and the top row needs the vanished cell 0, so there is no win.">
+</picture>
+</p>
 
 ### Showing what is about to go
 
@@ -148,6 +170,14 @@ Classic has no clock. Nine moves at most, and it ends on its own.
 - **The loser of the toss does not lose it forever.** X opens the first round; after that the
   opener alternates with every *play again*.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-3-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-3-3-light.svg">
+  <img src="figures/fig-3-3-light.svg" width="860" alt="Figure 3.3 — eight room slots in an array, some playing, some waiting in the lobby, some free; below, one seat over 45 seconds: a poll every 0.7 s keeps it, the vanishing clock runs out at 15 s and the board moves, and after 45 s of silence the seat is released.">
+</picture>
+</p>
+
 ## Polling, honestly
 
 There is no push here. Both phones ask, every 700 ms, "what does the room look like now?", and
@@ -157,8 +187,10 @@ chapter 1 runs a similar rate.
 
 The cost is latency: your opponent sees your move up to 0.7 s after you made it. For
 tic-tac-toe that is fine — nobody plays it fast enough to notice. For anything twitchier it
-would not be, and that is the case for WebSockets, which the core does not ship a server for.
-(The mover sees their own mark immediately: the reply to a move *is* the new state.)
+would not be, and that is the case for WebSockets. The Arduino `WebServer` has none, but
+ESP-IDF's own `esp_http_server`, already inside the core, does — chapter 15 uses it for a game
+controller, where 0.7 s would be unplayable. (The mover sees their own mark immediately: the
+reply to a move *is* the new state.)
 
 ## Endpoints
 
@@ -203,8 +235,8 @@ Roughly in order of effort:
    opponent must play in next. Same room code, same referee, 81 cells instead of 9.
 4. **Bigger boards.** 4×4 or 5×5, four in a row. `LINES` becomes generated rather than written
    out.
-5. **Push instead of poll.** A WebSocket server — not in the core, so it would break the
-   book's *nothing to install* rule. Worth it only if latency starts to matter.
+5. **Push instead of poll.** A WebSocket on ESP-IDF's `esp_http_server`, the way chapter 15
+   does it — still nothing to install. Worth it only if latency starts to matter.
 6. **Remember the champions.** A leaderboard by name in NVS (`Preferences`), so it survives a
    restart. Names are not accounts, so it is a bit of fun rather than a ranking.
 7. **A second board as a bridge.** Two ESP32s linked by ESP-NOW, each hosting its own WiFi, so
@@ -212,8 +244,13 @@ Roughly in order of effort:
 
 ## Running it
 
-Open `src/xo/xo.ino` in the Arduino IDE, choose **ESP32 Dev Module**, flash. The default
-partition is fine. `ui.h` must sit beside the `.ino`.
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **The Board That Forgets**, and press Flash.
+
+**From source:** open `src/xo/xo.ino` in the Arduino IDE, choose **ESP32 Dev Module**, and
+upload. The default partition is fine. `ui.h` must sit beside the `.ino`.
+
+Then:
 
 1. Phone one joins the WiFi **devkit-xo**; the page should open by itself, or visit
    `http://192.168.4.1`. Enter a name, pick a variant, **create a room**.
@@ -245,6 +282,14 @@ internet. The board never saw it.
 The fix is the standard captive-portal move: anything not asked of `192.168.4.1/` is answered
 with a **redirect** to it. The page now lives at a bare IP address, and no name lookup is
 involved anywhere.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-3-4-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-3-4-light.svg">
+  <img src="figures/fig-3-4-light.svg" width="860" alt="Figure 3.4 — first flash: Android's probe GET /generate_204 was answered with the game in place, so the page's origin was connectivitycheck.gstatic.com and POST /create went through the phone's Private DNS to Google's address and was lost; the fix answers the probe with a 302 to http://192.168.4.1/, so the page lives at a bare IP and POST /create reaches the board.">
+</picture>
+</p>
 
 > Chapter 1 has the same pattern and has worked on every phone it met — but it was never
 > tested on one with Private DNS switched on. It probably has this bug too.
@@ -294,3 +339,9 @@ polling at 700 ms is comfortable — so far it has only met two.
 
 - The ESP32 Arduino core's bundled `WebServer`, `DNSServer` and `esp_random()`.
 - Chapter 1 of this book, for the DHCP ceiling and the token idea this chapter extends.
+
+---
+
+<p align="center">
+<a href="../02-the-whole-machine-one-tap/">← Chapter 2 · The Whole Machine, One Tap</a> · <a href="../../README.md#contents">Contents</a> · <a href="../04-hiding-in-plain-sight/">Chapter 4 · Hiding in Plain Sight →</a>
+</p>
