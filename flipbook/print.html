@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>devkit-diary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=block">
+<link rel="stylesheet" href="book.css">
+<!-- The PDF: the same pages as the flipbook, one after another, cut by the same code.
+     Printed by headless Chrome in the Firmware workflow (see flipbook/build.py). -->
+<script>window.PRINT = true;</script>
+</head>
+<body class="print">
+<main id="stage"></main>
+<div id="measure" aria-hidden="true"></div>
+<script src="vendor/marked.min.js"></script>
+<script src="book-data.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

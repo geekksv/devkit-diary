@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>devkit-diary — the notebook</title>
+<meta name="description" content="The devkit-diary book as a lab notebook you can flip through: nineteen projects for one ESP32 with nothing attached to it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=block">
+<link rel="stylesheet" href="book.css">
+</head>
+<body class="desk">
+<div id="loading"><span>binding the notebook…</span></div>
+<main id="stage" aria-label="The book"></main>
+<nav id="bar" aria-label="Book controls">
+  <button id="prev" title="Previous page (←)" aria-label="Previous page">‹</button>
+  <button id="toc" title="Contents">Contents</button>
+  <select id="jump" aria-label="Go to a chapter"></select>
+  <span id="where" aria-live="polite"></span>
+  <button id="sound" title="Page-turn sound" aria-pressed="false">🔇</button>
+  <a id="pdf" href="devkit-diary.pdf" download title="Download the whole book as a PDF">PDF ⤓</a>
+  <a id="flasher" href="../" title="The flasher: put any chapter on a board from this browser">Flasher ⚡</a>
+  <button id="next" title="Next page (→)" aria-label="Next page">›</button>
+</nav>
+<div id="measure" aria-hidden="true"></div>
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/page-flip.browser.js"></script>
+<script src="book-data.js"></script>
+<script src="book.js"></script>
+</body>
+</html>
