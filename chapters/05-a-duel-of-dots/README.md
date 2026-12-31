@@ -1,4 +1,10 @@
-# 5 · A Duel of Dots
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="5 · A Duel of Dots">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1. Two to four phones per game — up to eight phones on the board.
 > **Status:** flashed and played on a phone and a tablet — 4×4, 6×6 and 9×9 boards, the
@@ -7,8 +13,7 @@
 
 The board makes its own WiFi network and serves dots and boxes to every phone that joins. One
 phone creates a room, picks a board — 4×4 boxes for a quick game, 6×6 for the classic, 9×9
-for a long one — and gets a four-letter code. Up
-to three more join with the code or from the list of open rooms, and the host starts the game.
+for a long one — and gets a four-letter code. Up to three more join with the code or from the list of open rooms, and the host starts the game.
 
 Players take turns drawing one line between two neighbouring dots. Draw the fourth side of a
 box and it is yours, coloured and initialled — **and you move again**. When every line is
@@ -51,6 +56,14 @@ So the whole board is two small arrays per room: who drew each line (180 bytes a
 who owns each box (81). A room, with four seats and names, is 384 bytes; six rooms are under
 2.5 KB of the board's 320 KB.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-5-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-5-1-light.svg">
+  <img src="figures/fig-5-1-light.svg" width="860" alt="Figure 5.1 — a 4×4 board with all 40 lines numbered, horizontals 0–19 then verticals 20–39; box (1, 2) is bounded by lines 6, 10, 27 and 28, worked through the four formulas.">
+</picture>
+</p>
+
 ### A move
 
 When a line comes in, the board checks it is your turn and the line is free, draws it, and then
@@ -69,6 +82,14 @@ scores two.
 When the last line is drawn the game is over: the most boxes wins, and a tie for the most is a
 draw, not a shared win.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-5-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-5-2-light.svg">
+  <img src="figures/fig-5-2-light.svg" width="860" alt="Figure 5.2 — a move: the phone names a line, the board checks turn and line, draws it, checks only the one or two boxes it borders, and either gives the same player another turn or passes to the next seat; an edge line borders one box, any other two, and one line can close two boxes at once.">
+</picture>
+</p>
+
 ## The thing worth understanding
 
 **One rule — "close a box, go again" — turns a children's game into a strategy game.**
@@ -86,6 +107,14 @@ for you. Two boxes sacrificed to keep control of everything after.
 This is the *long chain rule* and the *double-dealing move*, worked out in full by Elwyn
 Berlekamp. The board knows none of it — it only enforces "close a box, go again" — and all of
 it follows from that.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-5-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-5-3-light.svg">
+  <img src="figures/fig-5-3-light.svg" width="860" alt="Figure 5.3 — a five-box chain: the obvious play takes all five and must then open the next chain; the strong play takes three and ends the turn with the far end line, giving two boxes away so the opponent must open the next chain.">
+</picture>
+</p>
 
 > **What you learn:** how much strategy one simple rule can create, and how a referee that
 > enforces only the rules still produces the whole game.
@@ -132,6 +161,8 @@ thirty seconds: the rule is the rule, whoever drew the line.
     for a whole game;
   - now it **stays, and is still** — the mark itself carries the information, so it works with
     animations off, and the two pulses are only there to say *this just changed*.
+- A line of status: *Your turn*, *You closed a box — go again!*, *Asha closed two boxes and
+  goes again*, and *Time ran out — the board drew a line for Ravi*.
 
 ### One screen, no scrolling
 
@@ -150,8 +181,6 @@ to fit whichever way is tighter. The page header is hidden during a game.
 
 This was checked by rendering the real page in Chrome at phone (390×844 and 360×740) and tablet
 (820×1180) sizes, with 4×4, 6×6 and 9×9 games of two to four players in progress.
-- A line of status: *Your turn*, *You closed a box — go again!*, *Asha closed two boxes and
-  goes again*, and *Time ran out — the board drew a line for Ravi*.
 
 ## Endpoints
 
@@ -192,8 +221,13 @@ that drew or owns it — so even a 9×9 room is about 530 bytes of JSON.
 
 ## Running it
 
-Open `src/boxes/boxes.ino` in the Arduino IDE, choose **ESP32 Dev Module**, flash. The default
-partition is fine. `ui.h` must sit beside the `.ino`.
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **A Duel of Dots**, and press Flash.
+
+**From source:** open `src/boxes/boxes.ino` in the Arduino IDE, choose **ESP32 Dev Module**,
+and upload. The default partition is fine. `ui.h` must sit beside the `.ino`.
+
+Then:
 
 1. One phone joins the WiFi **devkit-boxes**, opens `http://192.168.4.1`, enters a name, picks
    4×4, 6×6 or 9×9 and **creates a room**.
@@ -237,3 +271,9 @@ running out on a live game.
   the long chain rule and the double-dealing move.
 - The ESP32 Arduino core's bundled `WebServer`, `DNSServer` and `esp_random()`.
 - Chapter 3 of this book, for rooms, seats, the redirect and the clock.
+
+---
+
+<p align="center">
+<a href="../04-hiding-in-plain-sight/">← Chapter 4 · Hiding in Plain Sight</a> · <a href="../../README.md#contents">Contents</a> · <a href="../06-the-mirror-knows-the-day/">Chapter 6 · The Mirror Knows the Day →</a>
+</p>
