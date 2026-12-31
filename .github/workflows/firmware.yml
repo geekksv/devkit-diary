@@ -12,6 +12,9 @@ on:
     paths:
       - "chapters/**"
       - "workbench/**"
+      - "flipbook/**"
+      - "README.md"
+      - "scripts/plates.py"
       - ".github/workflows/firmware.yml"
   workflow_dispatch:
 
@@ -58,6 +61,17 @@ jobs:
 
       - name: Build every project for every device
         run: python3 workbench/build.py site
+
+      - name: Bind the book (flipbook and PDF)
+        run: |
+          # The book goes beside the flasher, at /book/. The PDF is print.html printed by Chrome:
+          # the same pages as the flipbook, cut by the same code.
+          python3 flipbook/build.py site/book
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --virtual-time-budget=60000 --print-to-pdf=site/book/devkit-diary.pdf \
+            "file://$PWD/site/book/print.html"
+          test "$(stat -c %s site/book/devkit-diary.pdf)" -gt 1000000
+          ls -la site/book/devkit-diary.pdf
 
       - uses: actions/configure-pages@v5
 

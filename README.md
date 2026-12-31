@@ -30,6 +30,9 @@
 **[⚡ Flash any chapter onto your ESP32 from the browser →](https://geekksv.github.io/devkit-diary/)**
 <br><sub>Plug the board in, pick a chapter, press Flash. No Arduino IDE, nothing to install — desktop Chrome or Edge.</sub>
 
+**[📓 Read it as a notebook you can flip through →](https://geekksv.github.io/devkit-diary/book/)**
+<br><sub>The whole book on graph paper, page by page — or [download the PDF](https://geekksv.github.io/devkit-diary/book/devkit-diary.pdf).</sub>
+
 <br>
 
 [Foreword](#foreword) · [Contents](#contents) · [How to read this book](#how-to-read-this-book) · [Before you begin](#before-you-begin) · [Colophon](#colophon)
@@ -182,6 +185,7 @@ partition scheme says so near the top.
 | Flasher | every chapter prebuilt by GitHub Actions and flashed from the browser |
 | Illustrations | the cover, plates and every chapter's figures are drawn by `scripts/` — `cover.py`, `plates.py`, `figures.py` — not photographed |
 | Count | drawn by `scripts/progress.py`, counted from `chapters/` rather than hand-kept |
+| Notebook | `flipbook/build.py` binds the chapters into the flipbook and the PDF; pages turn with [StPageFlip](https://github.com/Nodlik/StPageFlip), text by [marked](https://github.com/markedjs/marked) — both MIT |
 | Type | monospace throughout — a book about a dev board should not pretend otherwise |
 | Licence | MIT — take any of it |
 
