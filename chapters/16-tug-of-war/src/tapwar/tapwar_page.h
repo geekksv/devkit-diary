@@ -161,7 +161,14 @@ function renderTv(){$('vTv').classList.add('on');$('tvRed').textContent=S.redWin
  $('kTv').style.left=(50+Math.max(-1,Math.min(1,S.rope/1000))*48)+'%';
  $('tvStat').textContent=S.phase==='countdown'?'GET READY':S.phase==='playing'?'PULL!':S.phase==='over'?(S.win===1?'BLUE WINS!':S.win===0?'RED WINS!':'DRAW'):(S.red+S.blue)+' players — pick teams';}
 
+// The board's reply only changes when the game does, so during the countdown (and a round with
+// no taps) it keeps answering "same". The page runs the clock itself from the last `left`.
+let endAt=0;
+setInterval(()=>{if(!endAt||TV)return;const ms=Math.max(0,endAt-Date.now());
+ if(tPhase==='countdown')$('countN').textContent=Math.max(1,Math.ceil(ms/1000));
+ else if(tPhase==='playing')$('tmr').textContent=Math.ceil(ms/1000);},100);
 function apply(j){S=j;tPhase=j.phase;
+ endAt=(j.phase==='countdown'||j.phase==='playing')?Date.now()+(j.left||0):0;
  if(TV){renderTv();return;}
  if(j.phase==='lobby'){view('Lobby');renderLobby();}
  else if(j.phase==='countdown'){view('Count');$('countN').textContent=Math.max(1,Math.ceil((j.left||0)/1000));}
