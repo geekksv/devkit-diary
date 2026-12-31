@@ -1,4 +1,10 @@
-# 9 · A Pet Made of WiFi
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="9 · A Pet Made of WiFi">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1, a phone, and one or more computers (macOS, Windows or Linux)
 > on the same WiFi.
@@ -31,6 +37,14 @@ the pet looks identical everywhere.
 The board stays the brain. The helper decides nothing about the pet. It only draws what the
 board says and reports two things back: "it walked off my screen on this side" and "someone
 clicked it".
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-9-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-9-1-light.svg">
+  <img src="figures/fig-9-1-light.svg" width="860" alt="Figure 9.1 — the phone sends /adopt, /act, /call and /size to the board and reads /state; each computer's helper sends /beat about once a second, plus /leave and /poke; once per computer the board serves its own installer and the helper.">
+</picture>
+</p>
 
 ### Adding a computer: one command, once
 
@@ -66,9 +80,6 @@ To take the pet off a computer later, the installer's last line tells you how; i
 shape of command: `curl -fsSL http://pet.local/u | sh`, or `irm http://pet.local/u.ps1 | iex`
 on Windows. It removes the helper, its login item and its private environment. The pet itself
 lives on the board and isn't touched.
-
-To take it off a computer: `curl -fsSL http://pet.local/u | sh` (or
-`irm http://pet.local/u.ps1 | iex`). The pet itself stays on the board.
 
 The first time it runs, macOS may ask whether Python may **find devices on your local network**,
 and Windows may ask about the firewall. Allow it: that's how the helper reaches the board.
@@ -136,10 +147,26 @@ the board:
 - **Called from the phone.** The board moves the pet. The old screen sees "not here any more" and
   its pet runs off the nearest edge, while the new screen sees a new arrival and walks the pet in.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-9-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-9-2-light.svg">
+  <img src="figures/fig-9-2-light.svg" width="860" alt="Figure 9.2 — the pet walks off the right edge of computer A; A posts /leave with side 1; the board picks the next online computer, B, and bumps the arrival count; B's next beat says the pet is here, arriving from the left, and B walks it in to its spot; A's next beat says not here.">
+</picture>
+</p>
+
 The **arrival counter** is what keeps the screens honest. A helper walks the pet in only when the
 number changes, so a slow network, a late beat or a helper restarting can never put two pets on
 two screens. It's the same shape as Ludo's referee (chapter 8) and the file drop's pipe
 (chapter 7): one authority, thin clients that only draw what they're told.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-9-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-9-3-light.svg">
+  <img src="figures/fig-9-3-light.svg" width="860" alt="Figure 9.3 — an example timeline: three computers beat about once a second; computer A, holding the pet, stops beating; after ten seconds of silence it counts as gone and the board hands the pet to the first computer online, bumping the arrival count.">
+</picture>
+</p>
 
 > **What you learn:** presence by heartbeat, handing one piece of state between clients without
 > it ever being in two places, and why that needs a counter rather than a yes/no.
@@ -161,6 +188,14 @@ All in `pet.h`, with no radio or web in it, so it can be run for simulated days 
   or not. **Play** cheers it up a lot but costs energy and a little food (not when it's too
   tired). **Sleep** and **Wake** do what they say.
 - Its mood is the most pressing of: *asleep*, *hungry*, *tired*, *lonely*, *happy*, *content*.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-9-4-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-9-4-light.svg">
+  <img src="figures/fig-9-4-light.svg" width="860" alt="Figure 9.4 — from pet.h: fullness runs out in 6 hours awake and 12 asleep; happiness in 5 hours awake, 2.5 when hungry, and holds asleep; energy runs down in 10 hours awake and refills in 1.5 asleep; the mood is the first true of sleeping, hungry, tired, lonely, happy, content.">
+</picture>
+</p>
 
 The board has no clock of its own, and **no timezone to set**: every beat carries the computer's
 local time of day, and the board uses the latest one. Its state is written to flash every five
@@ -217,11 +252,12 @@ helper/embed.py        copies pets.js into the helper and the page, and regenera
 
 ## Running it
 
-**From the flasher:** choose *A pet that lives on the WiFi*, *Flash*, and use the WiFi card for
-your home network. Then open `http://pet.local` on your phone, adopt a cat or a dog, and run the
-command it shows on each computer.
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **A Pet Made of WiFi**, press Flash, and use the WiFi card for your home
+network. Then open `http://pet.local` on your phone to adopt one of the five pets, and add each
+computer with the one-line command shown there.
 
-**From the Arduino IDE:** open `src/pet/pet.ino`, choose **ESP32 Dev Module**, default
+**From source:** open `src/pet/pet.ino` in the Arduino IDE, choose **ESP32 Dev Module**, default
 partition; every `.h` sits beside the `.ino`.
 
 ## Verified, and not
@@ -286,3 +322,9 @@ Linux; and a full day of a pet moving between real screens.
 - AppKit, through `ctypes`: `NSApplication.setActivationPolicy` (no Dock icon) and
   `NSWindow.collectionBehavior` (every desktop, over full-screen apps).
 - Chapter 7 and 8 for the dual-network `wifi_setup.h`; chapter 8 for the referee shape.
+
+---
+
+<p align="center">
+<a href="../08-four-phones-one-board/">← Chapter 8 · Four Phones, One Board</a> · <a href="../../README.md#contents">Contents</a> · <a href="../10-who-else-is-here/">Chapter 10 · Who Else Is Here? →</a>
+</p>
