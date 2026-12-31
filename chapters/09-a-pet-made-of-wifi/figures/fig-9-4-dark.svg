@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Figure 9.4 — Its life, straight from pet.h: how long each need takes to run out, and the first mood that is true.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#e8a33d"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8b949e"/></marker></defs>
+<rect width="900" height="360" fill="#0d1117"/>
+<rect x="0.5" y="0.5" width="899" height="359" fill="none" stroke="#232b36"/>
+<text x="32" y="36" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" letter-spacing="3">FIGURE 9.4</text>
+<path d="M32 320 L868 320" stroke="#232b36"/>
+<text x="32" y="342" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">Its life, straight from pet.h: how long each need takes to run out, and the first mood that is true.</text>
+<text x="48" y="66" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">100 → 0, in hours</text>
+<text x="48" y="97" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">fullness</text>
+<text x="136" y="97" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">awake</text>
+<rect x="250" y="88" width="160.0" height="11" rx="2" fill="#e8a33d" opacity="0.85"/>
+<text x="416.0" y="97" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">6 h</text>
+<text x="136" y="114" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">asleep</text>
+<rect x="250" y="105" width="320.0" height="11" rx="2" fill="#8b949e" opacity="0.6"/>
+<text x="576.0" y="114" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">12 h</text>
+<text x="48" y="139" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">happiness</text>
+<text x="136" y="139" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">awake</text>
+<rect x="250" y="130" width="133.33333333333337" height="11" rx="2" fill="#e8a33d" opacity="0.85"/>
+<text x="389.33333333333337" y="139" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">5 h</text>
+<text x="136" y="156" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">hungry</text>
+<rect x="250" y="147" width="66.66666666666669" height="11" rx="2" fill="#e8a33d" opacity="0.85"/>
+<text x="322.6666666666667" y="156" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">2.5 h</text>
+<text x="136" y="173" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">asleep</text>
+<text x="250" y="173" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">holds</text>
+<text x="48" y="198" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">energy</text>
+<text x="136" y="198" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">awake</text>
+<rect x="250" y="189" width="266.66666666666674" height="11" rx="2" fill="#e8a33d" opacity="0.85"/>
+<text x="522.6666666666667" y="198" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">10 h</text>
+<text x="136" y="215" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">asleep, refill</text>
+<rect x="250" y="206" width="40.0" height="11" rx="2" fill="#8b949e" opacity="0.6"/>
+<text x="296.0" y="215" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">1.5 h</text>
+<text x="250.0" y="237" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="middle">0</text>
+<text x="330.0" y="237" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="middle">3</text>
+<text x="410.0" y="237" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="middle">6</text>
+<text x="490.0" y="237" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="middle">9</text>
+<text x="570.0" y="237" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="middle">12</text>
+<text x="48" y="261" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">dozes off: energy &lt; 15, or at night (22:00–07:00) below 90</text>
+<text x="636" y="66" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">mood: the first that is true</text>
+<rect x="636" y="84" width="228" height="24" rx="4" fill="#11161d" stroke="#e8a33d" stroke-width="1.2"/>
+<text x="646" y="100" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">1  sleeping</text>
+<text x="854" y="100" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="end">asleep</text>
+<rect x="636" y="114" width="228" height="24" rx="4" fill="#11161d" stroke="#232b36" stroke-width="1.2"/>
+<text x="646" y="130" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">2  hungry</text>
+<text x="854" y="130" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="end">fullness &lt; 25</text>
+<rect x="636" y="144" width="228" height="24" rx="4" fill="#11161d" stroke="#232b36" stroke-width="1.2"/>
+<text x="646" y="160" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">3  tired</text>
+<text x="854" y="160" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="end">energy &lt; 20</text>
+<rect x="636" y="174" width="228" height="24" rx="4" fill="#11161d" stroke="#232b36" stroke-width="1.2"/>
+<text x="646" y="190" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">4  lonely</text>
+<text x="854" y="190" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="end">happiness &lt; 30</text>
+<rect x="636" y="204" width="228" height="24" rx="4" fill="#11161d" stroke="#232b36" stroke-width="1.2"/>
+<text x="646" y="220" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">5  happy</text>
+<text x="854" y="220" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="end">happiness &gt; 70</text>
+<rect x="636" y="234" width="228" height="24" rx="4" fill="#11161d" stroke="#232b36" stroke-width="1.2"/>
+<text x="646" y="250" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">6  content</text>
+<text x="854" y="250" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="end">otherwise</text>
+</svg>
