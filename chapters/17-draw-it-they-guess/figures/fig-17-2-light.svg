@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="Figure 17.2 — Each phone asks only for the ops after the ones it has drawn. A clear drops the total, and phones start again from zero.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#9a5b12"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5c6470"/></marker></defs>
+<rect width="900" height="380" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="899" height="379" fill="none" stroke="#e2e0db"/>
+<text x="32" y="36" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" letter-spacing="3">FIGURE 17.2</text>
+<path d="M32 340 L868 340" stroke="#e2e0db"/>
+<text x="32" y="362" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">Each phone asks only for the ops after the ones it has drawn. A clear drops the total, and phones start again from zero.</text>
+<text x="120" y="78" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">the board's ink log — ops[0 … 1400)</text>
+<rect x="120" y="92" width="660" height="22" rx="3" fill="#fbfaf8" stroke="#e2e0db"/>
+<rect x="120" y="92" width="301.7142857142857" height="22" rx="3" fill="#9a5b12" opacity="0.8"/>
+<text x="421.7142857142857" y="132" fill="#9a5b12" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" text-anchor="middle">total = 640</text>
+<text x="120" y="132" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="middle">0</text>
+<text x="780" y="132" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="middle">1400</text>
+<text x="780" y="146" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9" text-anchor="end">full: new ops dropped</text>
+<text x="48" y="108" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">drawer</text>
+<path d="M427.7142857142857 66 L427.7142857142857 88" stroke="#9a5b12" stroke-width="1.4" fill="none" marker-end="url(#ah)"/>
+<text x="433.7142857142857" y="70" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">GET /draw appends</text>
+<rect x="48" y="162" width="18" height="30" rx="5" fill="#fbfaf8" stroke="#5c6470" stroke-width="1.3"/><rect x="51" y="168" width="12" height="17" rx="1.5" fill="none" stroke="#e2e0db" stroke-width="1"/><path d="M53.0 188.5 L61.0 188.5" stroke="#9aa1ab" stroke-width="1.3" stroke-linecap="round"/>
+<text x="76" y="180" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">Ravi</text>
+<path d="M120 176 L421.7142857142857 176" stroke="#5c6470" stroke-width="3" stroke-linecap="round"/>
+<text x="435.7142857142857" y="173" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">has all 640</text>
+<text x="435.7142857142857" y="187" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9">nothing to fetch</text>
+<rect x="48" y="206" width="18" height="30" rx="5" fill="#fbfaf8" stroke="#5c6470" stroke-width="1.3"/><rect x="51" y="212" width="12" height="17" rx="1.5" fill="none" stroke="#e2e0db" stroke-width="1"/><path d="M53.0 232.5 L61.0 232.5" stroke="#9aa1ab" stroke-width="1.3" stroke-linecap="round"/>
+<text x="76" y="224" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">Meera</text>
+<path d="M120 220 L299.1428571428571 220" stroke="#5c6470" stroke-width="3" stroke-linecap="round"/>
+<path d="M299.1428571428571 220 L421.7142857142857 220" stroke="#9a5b12" stroke-width="3" stroke-dasharray="4 4"/>
+<text x="435.7142857142857" y="217" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">has 380</text>
+<text x="435.7142857142857" y="231" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9">GET /ink?since=380 → ops 380 … 639</text>
+<rect x="48" y="250" width="18" height="30" rx="5" fill="#fbfaf8" stroke="#5c6470" stroke-width="1.3"/><rect x="51" y="256" width="12" height="17" rx="1.5" fill="none" stroke="#e2e0db" stroke-width="1"/><path d="M53.0 276.5 L61.0 276.5" stroke="#9aa1ab" stroke-width="1.3" stroke-linecap="round"/>
+<text x="76" y="268" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700">Sam</text>
+
+<path d="M120.0 264 L421.7142857142857 264" stroke="#9a5b12" stroke-width="3" stroke-dasharray="4 4"/>
+<text x="435.7142857142857" y="261" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">just joined</text>
+<text x="435.7142857142857" y="275" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="9">since=0 → 260, then since=260 → 260, then 120</text>
+<text x="48" y="312" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">Every phone polls /state every 130 ms and reads the total from it; /ink sends at most 260 ops (INK_CHUNK) a reply.</text>
+<text x="48" y="328" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">Names and counts are an example. The drawer paints locally and never replays its own ink.</text>
+</svg>
