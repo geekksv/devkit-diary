@@ -1,4 +1,10 @@
-# 15 · The Controller You Invent
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="15 · The Controller You Invent">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1 on your home WiFi, a phone, and a PC with Bluetooth.
 > **Status:** running on the board and verified on hardware — the board pairs to a Mac over
@@ -17,7 +23,7 @@ your finger ── WiFi (WebSocket) ──► ESP32 ── Bluetooth HID ──�
 
 ## Getting started
 
-1. Flash **AirController** and give it your WiFi.
+1. Flash **The Controller You Invent** (see *Running it*) and give it your WiFi.
 2. On the PC: **Bluetooth settings → Add device → "AirController"**. It pairs like any controller.
 3. On the phone: open **http://air.local**, turn it landscape. It starts **empty** — this is
    *your* controller, so you build it.
@@ -55,6 +61,22 @@ sends the board tiny **intents** — a few bytes like `k 44 1` (hold the Space k
 reads — keyboard, mouse, gamepad — and notifies them over Bluetooth. Keeping the board simple makes
 it fast and makes the logic testable on a laptop.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-15-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-15-1-light.svg">
+  <img src="figures/fig-15-1-light.svg" width="860" alt="Figure 15.1 — the phone sends intents such as k 44 1 over a WebSocket on port 81; the board's HidState holds the keyboard, mouse and gamepad state and sends three HID reports over Bluetooth to the PC, which needs no driver.">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-15-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-15-2-light.svg">
+  <img src="figures/fig-15-2-light.svg" width="860" alt="Figure 15.2 — the nine one-letter intents: k, m, b, a, h, p, c, s and x, with their arguments, what each means, and which report it changes.">
+</picture>
+</p>
+
 **WebSockets, not web requests.** A controller sends many updates a second (an analog stick never
 stops). A fresh HTTP request each time would be far too slow, so the taps ride one open
 **WebSocket** — a few bytes each way, a few milliseconds.
@@ -63,10 +85,33 @@ stops). A fresh HTTP request each time would be far too slow, so the taps ride o
 everything on connect, on each fresh page load, and when the phone page closes (the page pings a
 `/release` endpoint as it leaves). That keeps a dropped touch from jamming a key down on the PC.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-15-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-15-3-light.svg">
+  <img src="figures/fig-15-3-light.svg" width="860" alt="Figure 15.3 — a held W key whose release never arrives stays held on the PC; the board releases everything when the PC connects, on each WebSocket handshake, when the page is hidden, and when the socket closes.">
+</picture>
+</p>
+
 **The honest latency.** Round trip is WiFi (~10 ms) plus Bluetooth (~10 ms), and the analog sends
 are coalesced and throttled so the link never floods. It's great for platformers, racing,
 emulators, strategy and casual games; it is **not** built for competitive first-person shooters —
 the two radios share one chip.
+
+## The thing worth understanding
+
+The controller you see is not on the board. The board knows nothing about buttons, sticks, d-pads
+or layouts — it stores your layouts for you, but never reads them. It holds three small pieces of
+state (the keys held, the mouse's buttons and pending movement, the gamepad's buttons, axes and
+hat) and changes them when an intent arrives. Everything that makes a widget a *jump button* or a
+*steering wheel* lives in the page on the phone.
+
+That split is why a new layout never needs a reflash, why the phone can map a button to any key
+just by pressing it, and why the part that has to be exactly right — state turned into reports —
+is small enough to hammer with 100,000 random lines on a laptop.
+
+> **What you learn:** to split meaning from mechanism — keep the clever part where it is easy to
+> change, and the part that talks to the hardware small, dumb and tested.
 
 ## Endpoints
 
@@ -89,6 +134,18 @@ the two radios share one chip.
 
 **Partition scheme:** "No OTA (2MB APP/2MB SPIFFS)" — Bluetooth plus WiFi needs the room. The web
 flasher sets it.
+
+## Running it
+
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **The Controller You Invent**, and press Flash. The flasher sets the No OTA
+partition table and asks for your WiFi. Then pair **"AirController"** in the PC's Bluetooth
+settings and open **http://air.local** on your phone.
+
+**From source:** open `src/pad/pad.ino` in the Arduino IDE, choose **ESP32 Dev Module**, and set
+**Tools → Partition Scheme → "No OTA (2MB APP/2MB SPIFFS)"**. `pad.h`, `pad_page.h`,
+`wifi_setup.h`, `improv.h` and `ui.h` must sit beside the `.ino`. Then follow *Getting started*
+above.
 
 ## Verified, and not
 
@@ -115,3 +172,9 @@ ergonomics of large custom layouts.
 - The ESP32 core's own `BLEHIDDevice` and Server_Gamepad example for the Bluetooth HID pattern.
 - The USB-HID report descriptors for a boot keyboard, a relative mouse, and a gamepad with a hat.
 - ESP-IDF's `esp_http_server` WebSocket support for the low-latency input pipe.
+
+---
+
+<p align="center">
+<a href="../14-the-ads-stop-here/">← Chapter 14 · The Ads Stop Here</a> · <a href="../../README.md#contents">Contents</a> · <a href="../16-mash-to-win/">Chapter 16 · Mash to Win →</a>
+</p>
