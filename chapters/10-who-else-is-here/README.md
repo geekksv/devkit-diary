@@ -1,4 +1,10 @@
-# 10 · Who Else Is Here?
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="10 · Who Else Is Here?">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1 and a phone, on your home WiFi. Computers are optional (for the
 > messages).
@@ -56,6 +62,14 @@ A **full scan** (who's there, ping, names, services, UPnP) runs every few minute
 scan** (who's there) runs every minute in between, so the list stays current. A device that
 misses three in a row has left, because phones asleep often skip one.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-10-4-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-10-4-light.svg">
+  <img src="figures/fig-10-4-light.svg" width="860" alt="Figure 10.4 — a timeline of ten minutes: a full scan at 0, 5 and 10 minutes, a quick scan every minute between; a phone that misses one scan stays, and after its third miss in a row it has left.">
+</picture>
+</p>
+
 ## Messages, the extra
 
 Any computer can be given a 📨 button in the list. Run this once on it:
@@ -99,6 +113,14 @@ scanner asks eight addresses, waits 350 ms, reads back what answered, and moves 
 the asking and the reading are handed to that thread (`tcpip_callback`) rather than done from the
 scanner's.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-10-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-10-1-light.svg">
+  <img src="figures/fig-10-1-light.svg" width="860" alt="Figure 10.1 — the /24 swept as 32 batches of eight; each batch is asked, given 350 ms, read back from lwIP's ten-entry ARP table, and the scan moves on.">
+</picture>
+</p>
+
 **Five ways to ask a name, because no one way works.** Macs answer a Bonjour question sent
 directly to them. Windows answers NetBIOS. Many routers answer a reverse DNS lookup for their DHCP
 clients. Printers, TVs and speakers ignore all three, but they *announce* themselves when anyone
@@ -107,10 +129,30 @@ each answer to its question by an ID, and keeps the best. On a real home network
 questions got one name and the browse got five: a printer, two MacBooks, a Raspberry Pi and the
 chapter 9 pet board.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-10-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-10-2-light.svg">
+  <img src="figures/fig-10-2-light.svg" width="860" alt="Figure 10.2 — the board asks five ways at once: Bonjour browse, Bonjour direct, NetBIOS, the router's reverse DNS and UPnP; on a real home network the browse found five names and the direct question one.">
+</picture>
+</p>
+
 **Everything in its own task.** Scanning blocks: waiting for ARP, for pings, for names. So it runs
 in a FreeRTOS task of its own, and the web server in `loop()` never waits for it. The device table
 is shared between the two behind a mutex. The latency pinger runs in a third task (ESP-IDF's
 `esp_ping`) and writes to its own ring buffer.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-10-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-10-3-light.svg">
+  <img src="figures/fig-10-3-light.svg" width="860" alt="Figure 10.3 — three tasks: the scanner task writes the device table behind a mutex, loop() serves the page and reads it, and esp_ping fills its own latency ring buffer.">
+</picture>
+</p>
+
+> **What you learn:** that a firewall can hide a device from ping but not from ARP, that a name
+> on a network is something you have to ask for five different ways, and that blocking work
+> belongs in a task of its own.
 
 ## Endpoints
 
@@ -169,11 +211,20 @@ tools/net_test.cpp         the laptop tests for net.h
 
 ## Running it
 
-1. Flash **Who's on my WiFi** from the flasher and give it your WiFi on the same page, or join
-   `devkit-scan` from a phone and pick your network there.
-2. Open **http://scan.local** (or the address the Serial Monitor prints). The first full scan
-   takes about 20 seconds.
-3. Optional: on each computer you want to message, run the one line from the **Messages** card.
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **Who Else Is Here?**, and press Flash. The flasher already uses the Minimal
+SPIFFS partition table, and it asks for your WiFi on the same page.
+
+**From source:** open `src/scanner/scanner.ino` in the Arduino IDE, choose **ESP32 Dev Module**,
+and set **Tools → Partition Scheme → Minimal SPIFFS**, or the build overflows the default
+partition. Every `.h` in `src/scanner/` must sit beside the `.ino`. With no WiFi set up, join
+`devkit-scan` from a phone and pick your network there.
+
+Then:
+
+1. Open **http://scan.local** on your phone (or the address the Serial Monitor prints). The first
+   full scan takes about 20 seconds.
+2. Optional: on each computer you want to message, run the one line from the **Messages** card.
 
 ## Verified, and not
 
@@ -247,3 +298,9 @@ The macOS message dialog compiles as AppleScript (`osacompile`). It wasn't shown
 - The IEEE MA-L public listing (`oui.csv`) for makers.
 - AMD's Magic Packet (Wake-on-LAN) format.
 - Chapters 7–9 for `wifi_setup.h`; chapter 9 for the one-line installer.
+
+---
+
+<p align="center">
+<a href="../09-a-pet-made-of-wifi/">← Chapter 9 · A Pet Made of WiFi</a> · <a href="../../README.md#contents">Contents</a> · <a href="../11-tambola-for-a-full-house/">Chapter 11 · Tambola for a Full House →</a>
+</p>
