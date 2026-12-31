@@ -72,12 +72,21 @@ class SecCb : public BLESecurityCallbacks {
   bool onConfirmPIN(uint32_t) { return true; }
 };
 
+// pad.h builds each report the way the report map describes it, ID byte first. Over Bluetooth
+// the ID is not part of the value: each characteristic's Report Reference descriptor
+// (inputReport(1/2/3)) already tells the host which report it is, so the board sends the data
+// after the ID. Sending the ID too shifts every byte one place (chapter 2, figure 2.2).
+static void send(BLECharacteristic *rep, const uint8_t *report, int n) {
+  rep->setValue((uint8_t *)report + 1, n - 1);
+  rep->notify();
+}
+
 static void flushReports() {
   if (!btConnected) return;
   uint8_t buf[9];
-  if (hid.kbdDirty && repKbd) { int n = hid.keyboardReport(buf); repKbd->setValue(buf, n); repKbd->notify(); }
-  if (hid.gpDirty && repGp) { int n = hid.gamepadReport(buf); repGp->setValue(buf, n); repGp->notify(); }
-  if (hid.mouseDirty && repMouse) { int n = hid.mouseReport(buf); repMouse->setValue(buf, n); repMouse->notify(); }
+  if (hid.kbdDirty && repKbd) { int n = hid.keyboardReport(buf); send(repKbd, buf, n); }
+  if (hid.gpDirty && repGp) { int n = hid.gamepadReport(buf); send(repGp, buf, n); }
+  if (hid.mouseDirty && repMouse) { int n = hid.mouseReport(buf); send(repMouse, buf, n); }
 }
 
 static void startBluetooth() {
