@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" aria-label="Figure 9.1 — The board keeps the pet and serves everything. Phones look after it; each computer's helper only draws it.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#e8a33d"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8b949e"/></marker></defs>
+<rect width="900" height="400" fill="#0d1117"/>
+<rect x="0.5" y="0.5" width="899" height="399" fill="none" stroke="#232b36"/>
+<text x="32" y="36" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" letter-spacing="3">FIGURE 9.1</text>
+<path d="M32 360 L868 360" stroke="#232b36"/>
+<text x="32" y="382" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">The board keeps the pet and serves everything. Phones look after it; each computer's helper only draws it.</text>
+<rect x="64" y="120" width="36" height="64" rx="5" fill="#11161d" stroke="#8b949e" stroke-width="1.3"/><rect x="67" y="126" width="30" height="51" rx="1.5" fill="none" stroke="#232b36" stroke-width="1"/><path d="M78.0 180.5 L86.0 180.5" stroke="#5a6472" stroke-width="1.3" stroke-linecap="round"/>
+<text x="82" y="204" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700" text-anchor="middle">phone</text>
+<text x="82" y="218" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="middle">pet.local</text>
+<rect x="352" y="112" width="196" height="92" rx="5" fill="none" stroke="#232b36" stroke-width="1.5"/>
+<circle cx="366" cy="118" r="2" fill="#5a6472"/>
+<circle cx="378" cy="118" r="2" fill="#5a6472"/>
+<circle cx="390" cy="118" r="2" fill="#5a6472"/>
+<circle cx="402" cy="118" r="2" fill="#5a6472"/>
+<circle cx="414" cy="118" r="2" fill="#5a6472"/>
+<circle cx="426" cy="118" r="2" fill="#5a6472"/>
+<circle cx="438" cy="118" r="2" fill="#5a6472"/>
+<circle cx="450" cy="118" r="2" fill="#5a6472"/>
+<circle cx="462" cy="118" r="2" fill="#5a6472"/>
+<circle cx="474" cy="118" r="2" fill="#5a6472"/>
+<circle cx="486" cy="118" r="2" fill="#5a6472"/>
+<circle cx="498" cy="118" r="2" fill="#5a6472"/>
+<circle cx="510" cy="118" r="2" fill="#5a6472"/>
+<circle cx="522" cy="118" r="2" fill="#5a6472"/>
+<circle cx="534" cy="118" r="2" fill="#5a6472"/>
+<circle cx="366" cy="198" r="2" fill="#5a6472"/>
+<circle cx="378" cy="198" r="2" fill="#5a6472"/>
+<circle cx="390" cy="198" r="2" fill="#5a6472"/>
+<circle cx="402" cy="198" r="2" fill="#5a6472"/>
+<circle cx="414" cy="198" r="2" fill="#5a6472"/>
+<circle cx="426" cy="198" r="2" fill="#5a6472"/>
+<circle cx="438" cy="198" r="2" fill="#5a6472"/>
+<circle cx="450" cy="198" r="2" fill="#5a6472"/>
+<circle cx="462" cy="198" r="2" fill="#5a6472"/>
+<circle cx="474" cy="198" r="2" fill="#5a6472"/>
+<circle cx="486" cy="198" r="2" fill="#5a6472"/>
+<circle cx="498" cy="198" r="2" fill="#5a6472"/>
+<circle cx="510" cy="198" r="2" fill="#5a6472"/>
+<circle cx="522" cy="198" r="2" fill="#5a6472"/>
+<circle cx="534" cy="198" r="2" fill="#5a6472"/>
+<rect x="391.0" y="129.0" width="118" height="58" rx="3" fill="#11161d" stroke="#232b36" stroke-width="1.2"/>
+<path d="M475.0 136.0 L475.0 147.0 M480.0 147.0 L480.0 136.0 M485.0 136.0 L485.0 147.0 M490.0 147.0 L490.0 136.0 M495.0 136.0 L495.0 147.0 M500.0 147.0 L500.0 136.0" stroke="#e8a33d" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M475.0 136.0 L500.0 136.0" stroke="#e8a33d" stroke-width="1.4" fill="none" opacity="0.5"/>
+<path d="M391.0 143.0 L362 143.0" stroke="#232b36" stroke-width="1"/>
+<path d="M391.0 155.0 L362 155.0" stroke="#232b36" stroke-width="1"/>
+<path d="M391.0 167.0 L362 167.0" stroke="#232b36" stroke-width="1"/>
+<text x="450" y="226" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700" text-anchor="middle">the board — pet.h</text>
+<text x="450" y="240" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="middle">life · which computer · arrival count</text>
+<path d="M112 140 L340 140" stroke="#e8a33d" stroke-width="1.4" fill="none" marker-end="url(#ah)"/>
+<text x="226" y="130" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="middle">/adopt · /act · /call · /size</text>
+<path d="M340 172 L112 172" stroke="#8b949e" stroke-width="1.4" fill="none" marker-end="url(#am)"/>
+<text x="226" y="190" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="middle">/state</text>
+<g transform="translate(748 78)"><rect x="8" y="0" width="72" height="46" rx="3" fill="#11161d" stroke="#8b949e" stroke-width="1.3"/><rect x="13" y="5" width="62" height="36" fill="none" stroke="#232b36" stroke-width="1"/><path d="M0 54 L88 54 L80 46 L8 46 Z" fill="#11161d" stroke="#8b949e" stroke-width="1.3" stroke-linejoin="round"/></g>
+<text x="792" y="150" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" text-anchor="middle">computer A</text>
+<ellipse cx="792.0" cy="110.3" rx="8.399999999999999" ry="4.8999999999999995" fill="#e8a33d"/><circle cx="800.4" cy="104.7" r="4.55" fill="#e8a33d"/><path d="M798.3 101.2 L799.0 96.3 L801.8 100.5 Z" fill="#e8a33d"/><path d="M801.1 100.5 L803.2 96.3 L804.6 101.9 Z" fill="#e8a33d"/><path d="M784.3 108.9 Q778.7 104.0 780.1 99.8" stroke="#e8a33d" stroke-width="1.68" fill="none" stroke-linecap="round"/><circle cx="801.8" cy="104.0" r="0.77" fill="#0d1117"/><path d="M786.4 113.8 L786.4 118" stroke="#e8a33d" stroke-width="1.54" stroke-linecap="round"/><path d="M789.2 113.8 L789.2 118" stroke="#e8a33d" stroke-width="1.54" stroke-linecap="round"/><path d="M795.5 113.8 L795.5 118" stroke="#e8a33d" stroke-width="1.54" stroke-linecap="round"/><path d="M798.3 113.8 L798.3 118" stroke="#e8a33d" stroke-width="1.54" stroke-linecap="round"/>
+<g transform="translate(748 214)"><rect x="8" y="0" width="72" height="46" rx="3" fill="#11161d" stroke="#8b949e" stroke-width="1.3"/><rect x="13" y="5" width="62" height="36" fill="none" stroke="#232b36" stroke-width="1"/><path d="M0 54 L88 54 L80 46 L8 46 Z" fill="#11161d" stroke="#8b949e" stroke-width="1.3" stroke-linejoin="round"/></g>
+<text x="792" y="286" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" text-anchor="middle">computer B</text>
+<path d="M736 110 L560 140" stroke="#e8a33d" stroke-width="1.4" fill="none" marker-end="url(#ah)"/>
+<path d="M736 246 L560 180" stroke="#e8a33d" stroke-width="1.4" fill="none" marker-end="url(#ah)"/>
+<text x="640" y="84" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="middle">/beat ~1 s</text>
+<text x="640" y="98" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="middle">/leave · /poke</text>
+<text x="640" y="234" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" text-anchor="middle">/beat ~1 s</text>
+<path d="M450 254 L450 300 L790 300 L790 290" stroke="#8b949e" stroke-width="1.2" fill="none" stroke-dasharray="4 4" marker-end="url(#am)"/>
+<text x="462" y="318" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">once per computer: /i or /i.ps1, then /devkit_pet.py —</text>
+<text x="462" y="332" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">the board serves its own installer and helper</text>
+</svg>
