@@ -1,4 +1,10 @@
-# 7 · Drop It, Catch It
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="7 · Drop It, Catch It">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1, and two devices with a browser — a laptop and a phone.
 > **Status:** flashed from the flasher and working: a file sent from a phone to a laptop
@@ -47,6 +53,14 @@ raw sockets.
    type, the size, so the browser shows a normal download with a progress bar — and then moves
    the bytes across, four kilobytes at a time.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-7-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-7-1-light.svg">
+  <img src="figures/fig-7-1-light.svg" width="860" alt="Figure 7.1 — the handshake between sender, board and receiver: the sender posts an offer with no bytes; the receiver sees it in its next poll and taps accept, which opens GET :8080/get; the sender sees the acceptance, sends the preflight and POST :8080/put; the board sends the download headers and then the file, 4 KB at a time.">
+</picture>
+</p>
+
 ## The thing worth understanding
 
 **A pipe needs almost no memory, because the network already knows how to wait.**
@@ -59,6 +73,14 @@ why a 320 KB chip can move a 500 MB file without ever holding more than one smal
 
 Any sensible server that stores what it is sent needs as much space as the biggest thing anyone
 might send. A pipe needs as much space as one round of the loop.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-7-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-7-2-light.svg">
+  <img src="figures/fig-7-2-light.svg" width="860" alt="Figure 7.2 — the pipe: sender, full TCP buffers, the board's single 4 KB buffer, TCP buffers, a slow receiver; a slow phone makes the board's write wait, so it stops reading, so the sender's browser slows by itself.">
+</picture>
+</p>
 
 > **What you learn:** streaming — moving data that is bigger than you are — and how TCP's flow
 > control makes a slow link slow the whole chain down instead of overflowing it.
@@ -79,6 +101,14 @@ Because the page (port 80) and the pipe (port 8080) are different *origins* to a
 upload is a cross-origin request; the pipe answers the browser's preflight (`OPTIONS`) and adds
 `Access-Control-Allow-Origin` to its replies. An upload with a progress bar always gets a
 preflight, so this is not optional.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-7-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-7-3-light.svg">
+  <img src="figures/fig-7-3-light.svg" width="860" alt="Figure 7.3 — two servers on one board: port 80 runs WebServer for the page and its API, one short request at a time; port 8080 runs pipe.h on raw sockets, holding GET /get and POST /put open together; the upload is cross-origin, so it is preceded by a preflight answered with Access-Control-Allow-Origin.">
+</picture>
+</p>
 
 ## When it goes wrong
 
@@ -110,6 +140,14 @@ sender is told the board is busy.
   long 4K phone video passes 4 GB easily, so the counts are now 64-bit, including the one place
   where the bytes left is compared with a buffer size, which on this chip is still 32 bits. A
   4.4 GB file went through the pipe on a laptop intact (below).
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-7-4-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-7-4-light.svg">
+  <img src="figures/fig-7-4-light.svg" width="860" alt="Figure 7.4 — the 4 GiB line: a 4,400,000,000-byte file counted in 64 bits is whole; counted in 32 bits it wraps past 2 to the 32nd and reads as 105,032,704 bytes.">
+</picture>
+</p>
 - **Time.** Every byte crosses the board's single radio twice, so a big file takes a while. As a
   guide, at 500 KB/s a 100 MB video takes about three and a half minutes, and 1 GB about
   thirty-five. The real speed on the board is printed after every transfer.
@@ -160,7 +198,8 @@ file and there is no signal.
    - if it says the network has no internet, choose to **stay connected**;
    - **turn mobile data off** for the moment — otherwise a phone that decides this WiFi is
      useless may send the page's requests over mobile data instead, and they never reach the
-     board (chapter 3 met exactly this).
+     board (chapter 3 met a cousin of this: a phone whose requests went to the internet
+     instead of the board).
 4. **Open `http://192.168.4.1`** on both — the page often opens by itself. `drop.local` is for
    home WiFi only; on the board's own network, use the address.
 5. **Send as usual.**
@@ -194,11 +233,12 @@ mirror's copy of the file carries the same change and behaves as before.
 
 ## Running it
 
-**From the flasher:** choose *Drop a file, pick it up*, *Flash*, then either use the WiFi card
-for your home network or skip it and join `devkit-drop`.
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **Drop It, Catch It**, and press Flash. Then either use the WiFi card for your
+home network — and open `http://drop.local` on both devices — or skip it and join `devkit-drop`.
 
-**From the Arduino IDE:** open `src/drop/drop.ino`, choose **ESP32 Dev Module**, default
-partition. Every `.h` must sit beside the `.ino`.
+**From source:** open `src/drop/drop.ino` in the Arduino IDE, choose **ESP32 Dev Module**,
+default partition. Every `.h` must sit beside the `.ino`.
 
 Then open the page on two devices on the same network, and send something.
 
@@ -231,3 +271,9 @@ through the board.
 **Not yet measured on hardware:** the speed over the board's WiFi (printed after each
 transfer), a file of several gigabytes, Safari on an iPhone, notes and the PIN, and the
 fallback to `devkit-drop` when the home WiFi is away.
+
+---
+
+<p align="center">
+<a href="../06-the-mirror-knows-the-day/">← Chapter 6 · The Mirror Knows the Day</a> · <a href="../../README.md#contents">Contents</a> · <a href="../08-four-phones-one-board/">Chapter 8 · Four Phones, One Board →</a>
+</p>
