@@ -105,9 +105,14 @@ const device = () => state.meta.devices.find((d) => d.id === $("device").value);
 const project = () => state.meta.projects.find((p) => p.id === $("project").value);
 const firmware = (devId, projId) => state.manifest?.firmware?.[devId]?.[projId];
 
+// A link such as ?project=16-tapwar (the book's "flash this chapter" ribbon) picks that project
+// the first time the list is filled; after that the reader's own choice is kept.
+let wanted = new URLSearchParams(location.search).get("project");
+
 function fillProjects() {
   const sel = $("project");
-  const keep = sel.value;
+  const keep = sel.value || wanted;
+  wanted = null;
   sel.innerHTML = "";
   for (const p of state.meta.projects) {
     const fw = firmware(device().id, p.id);
