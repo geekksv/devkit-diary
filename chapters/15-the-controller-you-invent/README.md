@@ -164,6 +164,16 @@ above.
   to a key fired that key, a stick drove the gamepad axis, and a trackpad tap produced a real mouse
   down-then-up (a single click).
 
+**Found on the way, and fixed:** the board sent each report with its report-ID byte in front.
+Over Bluetooth the ID already travels in the characteristic's Report Reference descriptor, so
+that extra byte shifts every byte along one place — the exact failure chapter 2 describes in
+figure 2.2. The checks above never looked inside a delivered report (pairing and the message
+count both work either way), which is how it hid. The board now sends the data after the ID,
+as chapter 2's hardware-confirmed remote does.
+
+**Still to confirm on hardware:** that a key, a stick and a click pressed on the phone land on the
+PC as exactly that key, axis and click, now that the reports are data-only.
+
 **Still to tune with real play:** the exact feel of the latency under a busy WiFi, and the touch
 ergonomics of large custom layouts.
 
