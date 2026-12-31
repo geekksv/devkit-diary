@@ -1,10 +1,8 @@
-// devkit-diary, the notebook. Cuts the book into pages and binds them, either into a flipbook
-// (index.html, using StPageFlip) or into one long run of pages for the PDF (print.html).
+// devkit-diary, the notebook. Lays out the book's pages and binds them, either into a flipbook
+// (index.html, using StPageFlip) or into one run of pages for the PDF (print.html).
 //
-// Pages are cut in the browser, at the size they will be shown, by moving the chapter's blocks
-// onto a page one at a time until one overflows. That block is then split — a paragraph by
-// words, code by lines, a list by items, a table by rows — and the rest starts the next page.
-// Figures are never split. A heading left at the bottom of a page moves on with what follows.
+// Each chapter is one spread: its opener on the left and a one-page synopsis on the right. The
+// full chapter is a link away on GitHub, so every page here is a fixed design that fits itself.
 
 (() => {
   "use strict";
@@ -74,163 +72,18 @@
     return page;
   }
 
-  // ---- cutting pages -------------------------------------------------------------------------
+  // ---- fitting -------------------------------------------------------------------------------
 
-  const SPLIT = new Set(["P", "UL", "OL", "LI", "BLOCKQUOTE", "PRE", "CODE", "TABLE", "TBODY", "DIV",
-    "SECTION", "EM", "STRONG", "A", "SPAN", "DL", "DD", "ASIDE", "B", "I", "DEL", "DETAILS"]);
+  // Every page is a fixed design. If a small screen makes one too full, its type shrinks a
+  // little until it fits, rather than spilling onto another page.
   const measure = () => $("measure");
   const fits = (body) => body.scrollHeight <= body.clientHeight + 1;
-  const meaningful = (n) => n.textContent.trim().length > 0 || !!n.querySelector?.("img");
-
-  // The longest head of a text node that still fits; returns what is left (or the node itself).
-  function splitText(target, node, body, pre) {
-    const parts = pre ? node.data.split(/(?<=\n)/) : node.data.split(/(?<=\s)/);
-    const t = document.createTextNode("");
-    target.appendChild(t);
-    let lo = 0, hi = parts.length;
-    while (lo < hi) {
-      const mid = (lo + hi + 1) >> 1;
-      t.data = parts.slice(0, mid).join("");
-      if (fits(body)) lo = mid; else hi = mid - 1;
-    }
-    if (!lo) { target.removeChild(t); return node; }
-    t.data = parts.slice(0, lo).join("");
-    const rest = parts.slice(lo).join("");
-    return rest.trim() ? document.createTextNode(pre ? rest : rest.replace(/^\s+/, "")) : null;
-  }
-
-  // What a split element's remainder needs to read on: a table its header, a list its numbering.
-  function carryOn(shell, rest) {
-    rest.classList.add("cont");
-    if (shell.tagName === "TABLE" && !rest.querySelector("thead")) {
-      const th = shell.querySelector("thead");
-      if (th) rest.insertBefore(th.cloneNode(true), rest.firstChild);
-    }
-    if (shell.tagName === "OL") {
-      const done = [...shell.children].filter((c) => c.tagName === "LI").length;
-      const splitItem = rest.firstElementChild?.classList.contains("cont") ? 1 : 0;
-      rest.start = (shell.start || 1) + done - splitItem;
-    }
-  }
-
-  // Move src's children into target while they fit. Returns null if all went in, else src,
-  // now holding only what is left.
-  function splitInto(target, src, body) {
-    while (src.firstChild) {
-      const c = src.firstChild;
-      target.appendChild(c);
-      if (fits(body)) continue;
-      target.removeChild(c);
-      if (c.nodeType === 3) {
-        const rest = splitText(target, c, body, !!target.closest("pre"));
-        if (rest) src.insertBefore(rest, src.firstChild);
-        else if (rest === null) continue;
-      } else if (c.nodeType === 1 && SPLIT.has(c.tagName) && !c.classList.contains("whole")) {
-        const shell = c.cloneNode(false);
-        target.appendChild(shell);
-        const rest = splitInto(shell, c, body);
-        if (!rest) continue;
-        if (meaningful(shell)) carryOn(shell, c);
-        else { while (shell.lastChild) c.insertBefore(shell.lastChild, c.firstChild); target.removeChild(shell); }
-        src.insertBefore(c, src.firstChild);
-      } else {
-        src.insertBefore(c, src.firstChild);
-      }
-      return src;
-    }
-    return null;
-  }
-
-  // Flow blocks across as many pages as they need; make() supplies each fresh page.
-  function flow(blocks, make, out) {
-    let page = make();
-    measure().appendChild(page);
-    const q = blocks.slice();
-    while (q.length) {
-      const b = q.shift();
-      const body = page.body;
-      body.appendChild(b);
-      if (fits(body)) continue;
-      body.removeChild(b);
-      const empty = !body.firstChild;
-      if (b.nodeType === 1 && SPLIT.has(b.tagName) && !b.classList.contains("whole")) {
-        const shell = b.cloneNode(false);
-        body.appendChild(shell);
-        const rest = splitInto(shell, b, body);
-        if (!rest) continue;
-        if (meaningful(shell)) carryOn(shell, b);
-        else {
-          while (shell.lastChild) b.insertBefore(shell.lastChild, b.firstChild);
-          body.removeChild(shell);
-          if (empty) { body.appendChild(b); continue; }
-        }
-        q.unshift(b);
-      } else {
-        if (empty) { body.appendChild(b); continue; }   // taller than any page: let it be
-        q.unshift(b);
-      }
-      const old = page;
-      measure().removeChild(old);
-      out.push(old);
-      page = make();
-      measure().appendChild(page);
-      const last = old.body.lastElementChild;
-      if (last && /^H[1-6]$/.test(last.tagName) && old.body.children.length > 1) page.body.appendChild(last);
-    }
-    measure().removeChild(page);
-    out.push(page);
-  }
-
-  // Fixed pages (openers, contents) shrink their type until they fit, rather than spill.
   function shrink(page) {
     measure().appendChild(page);
     let s = 1;
     while (!fits(page.body) && s > 0.6) { s -= 0.03; page.body.style.fontSize = s + "em"; }
     measure().removeChild(page);
     return page;
-  }
-
-  // ---- what goes on the pages ----------------------------------------------------------------
-
-  function blocks(src) {
-    const d = el("div", null, marked.parse(src));
-    d.querySelectorAll("figure.taped").forEach((f, i) => f.style.setProperty("--r", (i % 2 ? 0.7 : -0.6) + "deg"));
-    d.querySelectorAll("h2, h3, h4").forEach((h) => {
-      if (/found|fixed|went wrong|not yet|still to|verified/i.test(h.textContent)) h.classList.add("redpen");
-    });
-    d.querySelectorAll("blockquote").forEach((q) => {
-      q.classList.add("sticky");
-      if (/^\s*What you learn/i.test(q.textContent)) q.classList.add("learn");
-    });
-    d.querySelectorAll("a[href^='http']").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
-    d.querySelectorAll("table").forEach((t) => {
-      if (!t.querySelector("thead") && t.rows.length) {   // keep a header row with the table
-        const th = el("thead"); th.appendChild(t.rows[0]); t.insertBefore(th, t.firstChild);
-      }
-    });
-    return [...d.childNodes].filter((n) => n.nodeType === 1 || n.data.trim()).map((n) => {
-      if (n.nodeType === 3) { const p = el("p"); p.textContent = n.data; return p; }
-      return n;
-    });
-  }
-
-  function opener(c) {
-    const p = sheet("opener", null, "ch-" + c.n);
-    p.dataset.ch = c.n;
-    const radios = c.radios.map((r) => `<span class="radio r-${r}">${RADIO[r] || r}</span>`).join("");
-    const needs = (c.needs || "").split(/(?<=\.)\s+/).filter(Boolean)
-      .map((s) => `<li>${md(s.replace(/\.$/, ""))}</li>`).join("");
-    p.body.innerHTML =
-      `<div class="chhead"><div class="chno">${c.n}</div><div><div class="chlabel">chapter ${WORDS[c.n]}</div>` +
-      `<h1 class="chtitle">${esc(c.title)}</h1></div></div>` +
-      (c.svg ? `<figure class="taped photo" style="--r:${c.n % 2 ? 1.4 : -1.6}deg">${c.svg}` +
-        `<figcaption>${esc(c.tagline)}</figcaption></figure>` : "") +
-      `<div class="needs"><h4>you'll need</h4><ul class="check">${needs}</ul></div>` +
-      (c.learn ? `<aside class="sticky learn"><b>what you'll learn</b> ${md(c.learn)}</aside>` : "") +
-      `<div class="foot"><div class="radios">${radios}</div>` +
-      `<div class="stamp ${c.stamp}">${STAMP[c.stamp] || ""}</div></div>`;
-    frame(p);
-    return shrink(p);
   }
 
   // Show only the opener's picture: fit the drawing's viewBox to its <g class="picto">.
@@ -246,27 +99,41 @@
     svg.setAttribute("aria-hidden", "true");
   }
 
-  function chapterPages(c, out) {
-    out.push(opener(c));
-    const head = { project: c.title, no: pad2(c.n), ch: c.n };
-    const bs = [el("aside", "sticky status whole", `<b>where it stands</b> ${md(c.status)}`), ...blocks(c.md)];
-    if (c.flash) {
-      const r = el("a", "ribbon whole",
-        `<span>⚡ flash this chapter onto your board</span><small>${esc(c.title)} — straight from the browser, ` +
-        `no IDE, no wires</small>`);
-      r.href = B.flasher + "?project=" + encodeURIComponent(c.flash);
-      r.target = "_blank"; r.rel = "noopener";
-      bs.push(r);
-    }
-    flow(bs, () => sheet("text", head), out);
+  // ---- a chapter: two facing pages -----------------------------------------------------------
+
+  function opener(c) {
+    const p = sheet("opener", null, "ch-" + c.n);
+    const radios = c.radios.map((r) => `<span class="radio r-${r}">${RADIO[r] || r}</span>`).join("");
+    const needs = (c.needs || "").split(/(?<=\.)\s+/).filter(Boolean)
+      .map((s) => `<li>${md(s.replace(/\.$/, ""))}</li>`).join("");
+    p.body.innerHTML =
+      `<div class="chhead"><div class="chno">${c.n}</div><div><div class="chlabel">chapter ${WORDS[c.n]}</div>` +
+      `<h1 class="chtitle">${esc(c.title)}</h1></div></div>` +
+      `<figure class="taped photo" style="--r:${c.n % 2 ? 1.4 : -1.6}deg">${c.svg}` +
+      `<figcaption>${esc(c.tagline)}</figcaption></figure>` +
+      `<div class="needs"><h4>you'll need</h4><ul class="check">${needs}</ul></div>` +
+      `<div class="foot"><div class="radios">${radios}</div>` +
+      `<div class="stamp ${c.stamp}">${STAMP[c.stamp] || ""}</div></div>`;
+    frame(p);
+    return shrink(p);
   }
 
-  function section(title, anchor, src, out, extra) {
-    const head = { project: title, no: "—" };
-    let first = true;
-    const bs = [el("h2", "secttl", esc(title)), ...(src ? blocks(src) : []), ...(extra || [])];
-    flow(bs, () => { const p = sheet("text", head, first ? anchor : null); first = false; return p; }, out);
+  function synopsis(c) {
+    const p = sheet("text synopsis", { project: c.title, no: pad2(c.n), ch: c.n });
+    const flash = c.flash ? `<a class="ribbon" target="_blank" rel="noopener" ` +
+      `href="${B.flasher}?project=${encodeURIComponent(c.flash)}"><span>⚡ flash this chapter onto your board</span>` +
+      `<small>straight from the browser — no IDE, no wires</small></a>` : "";
+    p.body.innerHTML =
+      `<h2 class="secttl">In short</h2>${marked.parse(c.story)}` +
+      `<h3>How it works</h3><ol class="how">${c.how.map((h) => `<li>${md(h)}</li>`).join("")}</ol>` +
+      (c.learn ? `<aside class="sticky learn"><b>what you'll learn</b> ${md(c.learn)}</aside>` : "") +
+      (c.try ? `<p class="try"><b>try it</b> ${esc(c.try)}</p>` : "") +
+      flash +
+      `<a class="full" target="_blank" rel="noopener" href="${c.full}">the full chapter, every detail, on GitHub →</a>`;
+    return shrink(p);
   }
+
+  // ---- front and back ------------------------------------------------------------------------
 
   function cover() {
     const p = sheet("cover hard", null, "cover");
@@ -318,7 +185,32 @@
       `<figcaption><b>Plate II</b> All nineteen chapters, and which radio each one uses.</figcaption></figure>` +
       `<p class="hand note">Start anywhere. Each chapter is one sketch, and the flasher puts it on the ` +
       `board from this browser in about a minute.</p>`;
-    return p;
+    return shrink(p);
+  }
+
+  function foreword() {
+    const p = sheet("text", { project: "Foreword", no: "—" }, "foreword");
+    p.body.innerHTML = `<h2 class="secttl">Foreword</h2>${marked.parse(B.front.foreword)}` +
+      `<figure class="plate"><img src="img/plate-one-board-light.svg" width="900" height="430" alt="">` +
+      `<figcaption><b>Plate I</b> The whole bill of materials.</figcaption></figure>`;
+    return shrink(p);
+  }
+
+  function howto() {
+    const p = sheet("text", { project: "How to use this notebook", no: "—" }, "howto");
+    p.body.innerHTML = `<h2 class="secttl">How to use this notebook</h2><ul class="check big">` +
+      B.front.howto.map((h) => `<li>${md(h)}</li>`).join("") + `</ul>` +
+      `<div class="legend"><span class="stamp hardware">Tested on hardware</span>` +
+      `<span class="stamp laptop">Tested on a laptop</span></div>`;
+    return shrink(p);
+  }
+
+  function colophon() {
+    const p = sheet("text", { project: "Colophon", no: "—" }, "colophon");
+    p.body.innerHTML = `<h2 class="secttl">Colophon</h2><table class="colo"><tbody>` +
+      B.front.colophon.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${md(v)}</td></tr>`).join("") +
+      `</tbody></table><p class="hand note">Recorded on one board, witnessed by nineteen sketches.</p>`;
+    return shrink(p);
   }
 
   function notes() {
@@ -331,47 +223,28 @@
     const p = sheet("cover back hard", null, "back");
     p.body.innerHTML =
       `<div class="label blurb"><p>Every ESP32 guide starts with a shopping list. This one never does.</p>` +
-      `<p>Nineteen projects for a single ESP32 DevKit V1 with <b>nothing attached to it</b> — a chat room ` +
+      `<p>Nineteen projects for a single ESP32 DevKit V1 with <b>nothing attached to it</b>: a chat room ` +
       `in thin air, a laptop remote, party games for a room full of phones, an ad blocker, a game ` +
-      `controller you draw yourself — and every one flashes from a browser tab.</p>` +
+      `controller you draw yourself. Every one flashes from a browser tab.</p>` +
       `<p class="url">geekksv.github.io/devkit-diary</p></div>` +
       `<div class="emboss">devkit-diary</div>`;
     return p;
   }
 
-  function glossaryBlocks() {
-    const refs = (chs) => chs.map((n) => `<a href="#ch-${n}">${n}</a>`).join(", ");
-    return B.glossary.map((g) => el("p", "gl",
-      `<b>${esc(g.term)}</b> ${esc(g.def)}${g.chapters.length ? ` <span class="refs">ch. ${refs(g.chapters)}</span>` : ""}`));
-  }
-
-  function endpointBlocks() {
-    const intro = el("p", null, "Every address a chapter's board answers, and the chapters that serve it. " +
-      "<code>/</code> is the page itself.");
-    return [intro, ...B.endpoints.map((e) => el("div", "ep",
-      `<code>${esc(e.path)}</code> <span class="refs">${e.chapters.map((n) => `<a href="#ch-${n}">${n}</a>`).join(" ")}</span>`))];
-  }
-
   // ---- the whole book ------------------------------------------------------------------------
 
   function assemble() {
-    const P = [];
     const order = [
-      ...B.front.filter((f) => f.title !== "Colophon").map((f) => ({ title: f.title, anchor: "s-" + slug(f.title) })),
+      { title: "Foreword", anchor: "foreword" }, { title: "How to use this notebook", anchor: "howto" },
       ...B.chapters.map((c) => ({ title: c.title, anchor: "ch-" + c.n, ch: c.n })),
-      { title: "Glossary", anchor: "glossary" }, { title: "Endpoint index", anchor: "endpoints" },
-      { title: "Colophon", anchor: "s-colophon" },
+      { title: "Colophon", anchor: "colophon" },
     ];
-    P.push(cover(), endpaper(true), titlePage(), contents(order), platePage());
-    for (const f of B.front) if (f.title !== "Colophon") section(f.title, "s-" + slug(f.title), f.md, P);
+    const P = [cover(), endpaper(true), titlePage(), contents(order), platePage(), foreword(), howto()];
     for (const c of B.chapters) {
-      if (P.length % 2 === 0) P.push(notes());    // an opener sits on a left page, its text on the right
-      chapterPages(c, P);
+      if (P.length % 2 === 0) P.push(notes());   // the opener on the left, its synopsis facing it
+      P.push(opener(c), synopsis(c));
     }
-    section("Glossary", "glossary", "", P, glossaryBlocks());
-    section("Endpoint index", "endpoints", "", P, endpointBlocks());
-    const col = B.front.find((f) => f.title === "Colophon");
-    if (col) section("Colophon", "s-colophon", col.md, P);
+    P.push(colophon());
     if (P.length % 2) P.push(notes());           // the back cover closes the book on the left
     P.push(endpaper(false), backCover());
 
@@ -384,8 +257,6 @@
     P.forEach((p) => p.querySelectorAll(".pg[data-for]").forEach((s) => { s.textContent = at[s.dataset.for] ?? ""; }));
     return { pages: P, at, order };
   }
-
-  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   // ---- binding -------------------------------------------------------------------------------
 
@@ -466,7 +337,7 @@
   function chapterAt(i) {
     let name = "";
     for (const o of built.order) if (built.at[o.anchor] <= i) name = o.ch ? `${o.ch} · ${o.title}` : o.title;
-    return i < (built.at["s-foreword"] ?? 5) ? "" : name;
+    return i < (built.at.foreword ?? 5) ? "" : name;
   }
 
   function where(i) {

@@ -337,3 +337,26 @@ body.print .ribbon, body.print pre, body.print .own, body.print .cover .label { 
 body.print figure.taped, body.print figure.plate { outline: 0.06em solid #d8d2c2; }
 body.print .sticky { outline: 0.06em solid rgba(150, 130, 40, 0.35); }
 body.print .body a.ribbon { background: #b3261e; }
+
+/* ---- the synopsis page and the short front matter ---------------------------------------- */
+
+.synopsis .body { display: flex; flex-direction: column; }
+.synopsis .body > p { font-size: 0.97em; }
+ol.how { counter-reset: how; list-style: none; padding: 0; margin: 0.2em 0 0.8em; }
+ol.how li { counter-increment: how; position: relative; padding-left: 2.1em; margin: 0.35em 0; font-size: 0.92em; }
+ol.how li::before {
+  content: counter(how); position: absolute; left: 0; top: -0.05em; width: 1.45em; height: 1.45em;
+  display: grid; place-items: center; border: 0.11em solid var(--red); border-radius: 50%;
+  font: 700 1.05em/1 var(--hand); color: var(--red); transform: rotate(-4deg);
+}
+.try { font-size: 0.86em; margin: 0.2em 0 0.4em; }
+.try b { font: 700 1.6em/1 var(--hand); color: var(--blue); margin-right: 0.3em; }
+.synopsis .ribbon { margin-top: auto; }
+.body a.full { display: block; text-align: right; font: 700 1.3em var(--hand); color: var(--blue); margin-top: 0.3em; text-decoration: none; }
+ul.check.big { font-size: 1em; margin-top: 0.6em; }
+ul.check.big li { margin: 0.75em 0; }
+.legend { display: flex; gap: 1.6em; justify-content: center; margin-top: 1.6em; }
+.legend .stamp { font-size: 0.8em; }
+.legend .stamp.laptop { transform: rotate(5deg); }
+table.colo { font-size: 0.86em; background: none; }
+table.colo th { width: 7em; font: 700 1.35em var(--hand); color: var(--blue); border-bottom-width: 1px; }

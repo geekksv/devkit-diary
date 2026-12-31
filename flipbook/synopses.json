@@ -1,0 +1,154 @@
+{
+  "1": {
+    "story": "The board becomes the WiFi network, and phones join it to talk to each other. There is no router, no internet and no account. Nothing said in the room is written anywhere, so pulling the power ends the conversation.\n\nJoining the network opens the chat by itself, without anyone being told an address.",
+    "how": [
+      "The board runs as an **access point**: the phones join it, not a router.",
+      "A small **web server** sends the chat page, so nothing is installed on any phone.",
+      "A **DNS server** answers every name with the board's own address, so the phone's “is there internet?” check lands on the chat."
+    ]
+  },
+  "2": {
+    "story": "Pair the board to a laptop like any Bluetooth keyboard. From then on it can press keys there: move slides, work the media keys, type whole sentences.\n\nThe buttons are on a page the board serves to your phone over its own WiFi. Tap one and a key is pressed on the laptop. The phone never talks to the laptop. Only the board does, as a keyboard the laptop already trusts.",
+    "how": [
+      "**Bluetooth** presents the board as a keyboard and media remote (HID).",
+      "**WiFi** carries the phone's taps to the board at the same moment.",
+      "Both radios share one antenna, and the build needs the larger **Huge APP** partition."
+    ]
+  },
+  "3": {
+    "story": "The board makes its own WiFi and serves tic-tac-toe to every phone that joins. One phone creates a room and gets a four-letter code, and a second phone joins with it.\n\nThere are two games in the box. **Classic** is the one everybody knows. In **Vanishing**, each player has only three marks: place a fourth and your oldest disappears. Every move is on a fifteen-second clock, and there are no draws.",
+    "how": [
+      "Rooms, seats and codes live on the board, so up to four games can run at once.",
+      "The board is the **referee**: a phone only asks for a move, and the board decides.",
+      "Phones **poll** for news, the simplest live update there is."
+    ]
+  },
+  "4": {
+    "story": "One player hides the board somewhere in the house. Everyone else hunts for it with their phone, which shows a meter running from freezing through cold, warm and hot to burning.\n\nWhoever finds it presses **BOOT**. The board doesn't ask who pressed it: it credits the phone it hears loudest at that moment. The only way to win is to be holding it.",
+    "how": [
+      "The board measures each phone's **signal strength** (RSSI).",
+      "It smooths the noisy readings before turning them into a temperature.",
+      "Run it from a **power bank**: this time, where the board is *is* the game."
+    ]
+  },
+  "5": {
+    "story": "Dots and boxes for up to four phones, on a 4×4, 6×6 or 9×9 board. Players take turns drawing one line between two dots. Close the fourth side of a box and it's yours, and you **move again**.\n\nWhen every line is drawn, most boxes wins. One simple rule creates a surprising amount of strategy.",
+    "how": [
+      "The board keeps the grid and the turns, and checks every line.",
+      "Turns pass round the table, with a clock so nobody stalls.",
+      "Each phone shows the whole board, with the last move marked."
+    ]
+  },
+  "6": {
+    "story": "The board joins your home WiFi and becomes the brain of a smart mirror. It fetches the weather, air quality, headlines, something that happened on this day, and the next holiday. Every source is free and needs no key.\n\nOpen `mirror.local` on an old tablet behind two-way acrylic, and the text floats in the glass. It's white on black by day and black on white at night.",
+    "how": [
+      "Your WiFi password goes in through the **flasher**, never into the code.",
+      "**HTTPS** requests on a chip with only 320 KB of memory, read in pieces.",
+      "Both of the ESP32's **cores** are used: one fetches while the other serves."
+    ]
+  },
+  "7": {
+    "story": "Open the board's page on a laptop and on a phone, and each sees the other. Pick a file, choose the other device, accept, and it goes across. There is no cable, no cloud and no app.\n\nThe board never keeps the file. It's a pipe that takes a few kilobytes from the sender and passes them on, so a file can be far bigger than the board's 4 MB.",
+    "how": [
+      "Two web servers on one board: one for the page, one for the file stream.",
+      "**TCP flow control** slows the whole chain to the slowest link.",
+      "Short notes, such as a link or a code, are the only thing it stores."
+    ]
+  },
+  "8": {
+    "story": "Ludo for up to four phones, with anyone else welcome to watch. The board is the only thing that rolls the die or decides a move is legal. A phone only ever says “roll” or “move token 2”.\n\nPlay on your home WiFi at `ludo.local`, or anywhere on the board's own network. It has classic and quick modes, a turn clock and reaction emojis.",
+    "how": [
+      "The board is an **authoritative server**, and the phones are thin clients.",
+      "Illegal moves are simply refused. That is most of what “the rules” means.",
+      "Leave, rejoin or play again without losing your seat."
+    ]
+  },
+  "9": {
+    "story": "A pet that lives on your computer screen: a puppy, kitten, bunny, fox kit or panda cub. It breathes, blinks and looks about. Every few minutes it walks off the edge and turns up on **another computer** in the house.\n\nIts hunger, happiness and energy live on the board. It is only ever in one place at a time, and that's what makes it a pet rather than a screensaver.",
+    "how": [
+      "Each computer runs a small helper that checks in with a **heartbeat**.",
+      "The board hands the pet from screen to screen, never to two at once.",
+      "A phone adopts, feeds, plays with it, or calls it to a screen."
+    ]
+  },
+  "10": {
+    "story": "A network scanner that lives on the board. It finds everything on your WiFi, even devices that ignore ping, and works out what each one is. It keeps watching and tells you when something new joins.\n\nOn `scan.local`, name devices, check open ports, wake a sleeping PC, watch a latency graph, or export the list. You can even send a message to a computer on the list.",
+    "how": [
+      "**ARP** finds devices that a firewall hides from ping.",
+      "Names are asked for five different ways, because no one way always works.",
+      "Slow scans run in a task of their own, so the page stays quick."
+    ]
+  },
+  "11": {
+    "story": "Tambola, or Housie, for the whole family, with the board as caller and referee. Everyone joins with a code and picks one to six tickets.\n\nThe board deals the tickets, draws and calls the numbers, and checks every claim against what was really called. Nobody can cheat, and nobody checks a ticket by hand. A TV shows the big caller screen, with calls in English or **Hindi**.",
+    "how": [
+      "Tickets are dealt by the real rules: fifteen numbers, three rows.",
+      "A claim is checked by the board, never trusted from a phone.",
+      "The rules were tested over thousands of games on a laptop."
+    ]
+  },
+  "12": {
+    "story": "Everyone in the room speaks and reads in their own language. Grandma speaks Hindi, a guest reads English, a cousin reads Tamil, and the TV shows French captions, all at once.\n\nEach phone listens, translates and reads the others aloud in its own voice. The board keeps the room together.",
+    "how": [
+      "The microphone needs a **secure page**, so the board makes its own certificate.",
+      "Listening and translating happen on the phones, where the memory is.",
+      "The board keeps the room: who is in it, and every line said."
+    ]
+  },
+  "13": {
+    "story": "Copy on one computer and paste on another, with nothing to press. Copy on your phone, tap once, and it's on your laptop. It keeps a history, pins for things you paste every day, and one-time items for a password or a code.\n\nThe board never sees your clipboard. Every item is sealed on the device that copied it, and the board only stores and passes on scrambled bytes.",
+    "how": [
+      "Items are encrypted with a passphrase only your devices know.",
+      "The browser and a page of Python agree on the encryption **byte for byte**.",
+      "The board checks that you know the secret without ever being told it."
+    ]
+  },
+  "14": {
+    "story": "An ad blocker for every phone and laptop, with nothing installed on them. The board joins your home WiFi and makes a second network, **NoAds**.\n\nAnything on NoAds gets the internet through the board, which quietly refuses about 180,000 ad and tracker addresses. Websites load without their ads, apps lose their banners, and trackers can't phone home.",
+    "how": [
+      "The board forwards traffic onward (**NAPT**), like a small router.",
+      "Its **DNS server** answers “nowhere” for every blocked name.",
+      "The blocklist is a well-kept public one, packed to fit the flash."
+    ]
+  },
+  "15": {
+    "story": "Turn your phone into a game controller you design yourself. Drag on buttons, sticks, a d-pad, a trackpad or a tilt pad, and map each one to whatever you like.\n\nTo the PC, the board is a plain **Bluetooth keyboard, mouse and gamepad**. There is no driver, no app, and nothing installed on the PC.",
+    "how": [
+      "Your finger goes over **WiFi** to the board through a WebSocket.",
+      "The board turns each touch into a **Bluetooth HID** report.",
+      "The layout lives on the phone, so it is easy to change."
+    ]
+  },
+  "16": {
+    "story": "A tug-of-war party game. The board makes its own WiFi called **TapWar**. Everyone joins, the game opens by itself, and two teams **mash their phones** to drag the rope.\n\nThe first team to pull it over their line wins. The whole screen is the battlefield: it splits red against blue and leans toward whoever is winning.",
+    "how": [
+      "Every tap is counted on the board, capped to what a thumb can do.",
+      "Pull is divided by team size, so one player can hold off three.",
+      "Add `#tv` on a laptop or TV for the big screen."
+    ]
+  },
+  "17": {
+    "story": "A drawing-and-guessing party game on the board's own WiFi, **DrawGuess**. Each round one player gets a secret word and sketches it on their phone. The drawing appears **live** on everyone else's screen.\n\nThe rest race to type the word. Guessers score, first fastest, and the drawer scores for each person who gets it. Everyone takes a turn.",
+    "how": [
+      "A drawing travels as a short, numbered list of **pen moves**, not pictures.",
+      "Each screen asks for “everything after #N” and stays in step.",
+      "The board holds the word, so no phone can peek."
+    ]
+  },
+  "18": {
+    "story": "A remote for your own phone. The board makes its own WiFi and serves a **secure dashboard**. From another device you can make the phone flash its torch, ring, buzz, show a popup, or stream its **camera** back.\n\nThere is no app and nothing in the cloud, just the board in between.",
+    "how": [
+      "A **secure page** is what lets the browser lend out the camera and torch.",
+      "Commands go through the board to the phone's page.",
+      "The video goes phone to dashboard directly: the board only introduces them."
+    ]
+  },
+  "19": {
+    "story": "The board makes its own WiFi and becomes the **gateway and DNS server** for every device on it. It shows which names each device looks up: the apps it talks to, the trackers it hits, and the burst of names a phone contacts the moment it wakes.\n\nIt blocks nothing and reads nothing private. The contents are encrypted, and that's the lesson: this is what any café WiFi or provider can already see.",
+    "how": [
+      "Every lookup passes through the board's **DNS server**.",
+      "Names are grouped into apps and known **trackers**.",
+      "It is the companion to the ad blocker: that chapter stops, this one shows."
+    ]
+  }
+}

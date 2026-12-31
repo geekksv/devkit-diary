@@ -1,0 +1,19 @@
+{
+  "foreword": "Every ESP32 guide starts with a shopping list: a sensor, a display, a breadboard, jumper wires, and eventually the board itself.\n\nThis one never does. Everything in this notebook runs on a single **ESP32 DevKit V1** with **nothing attached to it**. The screen is the phone already in your pocket, and the keyboard is whichever laptop is nearest. The network is either the board's own or the one you already have.\n\nThat leaves the two radios on the chip, WiFi and Bluetooth, and nineteen ways to use them.",
+  "howto": [
+    "**Each chapter is two pages.** On the left is what it is and what you need. On the right is how it works, in short.",
+    "**The stamp** says where it was tested: on real hardware, or on a laptop so far.",
+    "**The red ribbon** opens the flasher with that chapter chosen. Plug the board in and press Flash. You don't need an IDE.",
+    "**The full chapter** (every detail, endpoint and test) is one tap away, on GitHub.",
+    "**Start anywhere.** No chapter depends on another."
+  ],
+  "colophon": [
+    ["Board", "ESP32 DevKit V1 (ESP32-WROOM-32, 30-pin)"],
+    ["Core", "arduino-esp32 3.3"],
+    ["Flasher", "every chapter prebuilt by GitHub Actions and flashed from the browser"],
+    ["Drawings", "made by the book's own Python scripts, not photographed"],
+    ["Notebook", "bound by flipbook/build.py; pages turn with StPageFlip, text by marked (both MIT)"],
+    ["Type", "Courier Prime and Caveat"],
+    ["Licence", "MIT: take any of it"]
+  ]
+}
