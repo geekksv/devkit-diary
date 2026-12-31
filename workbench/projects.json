@@ -185,7 +185,7 @@
    "title": "Draw It, They Guess",
    "chapter": "chapters/17-draw-it-they-guess",
    "sketch": "chapters/17-draw-it-they-guess/src/draw",
-   "description": "A local skribbl on the board's own WiFi. One player draws a secret word and it appears live on every phone; everyone else races to guess. No internet, no app.",
+   "description": "A drawing-and-guessing party game on the board's own WiFi. One player draws a secret word and it appears live on every phone; everyone else races to guess. No internet, no app.",
    "wifi": "DrawGuess",
    "partition": "default",
    "after": "Join the WiFi DrawGuess and the game opens (or http://192.168.4.1). Add #tv on a laptop or TV for the big shared screen."
