@@ -1,4 +1,10 @@
-# 4 · Hiding in Plain Sight
+<h1 align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/opener-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/opener-light.svg">
+  <img src="figures/opener-light.svg" width="860" alt="4 · Hiding in Plain Sight">
+</picture>
+</h1>
 
 > **Needs:** one ESP32 DevKit V1 and a **power bank** to run it from. Two to eight phones.
 > **Status:** flashed and played on a phone and a tablet, with the board on a power bank. The
@@ -46,6 +52,14 @@ connected MAC with the IP address the board handed it. On every request:
 
 Every page poll is therefore also a measurement. The page polls twice a second, so that is how
 often each meter updates — and the phone being measured is exactly the one that asked.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-4-1-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-4-1-light.svg">
+  <img src="figures/fig-4-1-light.svg" width="860" alt="Figure 4.1 — putting a name to a signal: the caller's IP from remoteIP(), its MAC from the DHCP lease table (esp_wifi_ap_get_sta_list_with_ip), and that MAC's signal in dBm from the station list (esp_wifi_ap_get_sta_list), fed to hear() for that phone's meter.">
+</picture>
+</p>
 
 ## The thing worth understanding
 
@@ -123,6 +137,14 @@ range) and −35 dBm (a phone against the board), then into five words. A word o
 the meter crosses a band edge, and the phone buzzes once when you cross into a hotter band — so
 eyes can stay on the room.
 
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-4-2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-4-2-light.svg">
+  <img src="figures/fig-4-2-light.svg" width="860" alt="Figure 4.2 — illustrative raw readings jumping several dB while a hunter stands still, the smoothed meter (each reading moves it 30%) staying level, and the trend strip showing steady until the hunter walks in, then warmer, because the meter is compared with three seconds earlier against a 2 dB threshold.">
+</picture>
+</p>
+
 The page also says it plainly: *walk slowly and watch the arrow, not the number.*
 
 ## Who found it
@@ -134,6 +156,14 @@ Pressing BOOT during a hunt is a claim, and the board decides whose:
 - whose phone has **polled in the last three seconds**, so a phone left lying near the board
   cannot win for someone in the next room,
 - and **never the hider**, who knows where it is and may well be standing next to it.
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="figures/fig-4-3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="figures/fig-4-3-light.svg">
+  <img src="figures/fig-4-3-light.svg" width="860" alt="Figure 4.3 — the meter's scale: −90 to −35 dBm mapped to 0–100°, split into five bands — freezing, cold, warm, hot, burning — with the claim line at −55 dBm inside hot; and the four rules for crediting a BOOT press: the loudest hunter, heard at −55 dBm or louder, polled in the last 3 s, never the hider.">
+</picture>
+</p>
 
 If nobody qualifies, the LED blinks twice — *not you* — and the hunt goes on. Two people
 reaching the board together is settled by whoever is holding it, since holding it is what
@@ -199,8 +229,13 @@ this chapter measures the WiFi the phones are already on.
 
 ## Running it
 
-Open `src/hide/hide.ino` in the Arduino IDE, choose **ESP32 Dev Module**, flash. The default
-partition is fine. `ui.h` must sit beside the `.ino`. Then **move the board to a power bank**.
+**From the browser:** open the [flasher](https://geekksv.github.io/devkit-diary/), plug the
+board in, choose **Hiding in Plain Sight**, and press Flash. The default partition is fine.
+
+**From source:** open `src/hide/hide.ino` in the Arduino IDE, choose **ESP32 Dev Module**, and
+upload. `ui.h` must sit beside the `.ino`.
+
+Then **move the board to a power bank** — moving it later is a restart that drops every player.
 
 1. Everyone joins the WiFi **devkit-hide** and opens `http://192.168.4.1`, then picks a name.
 2. One player taps **I'll hide it**. Everyone else looks away. The blue light blinks.
@@ -244,3 +279,9 @@ the board reaches*), how fast the station list's reading follows someone walking
   — Wi-Fi radio characteristics: transmit power and receive sensitivity by data rate.
 - Chapter 1, for the signal bars this chapter finally puts names to, and chapter 3, for the
   redirect.
+
+---
+
+<p align="center">
+<a href="../03-the-board-that-forgets/">← Chapter 3 · The Board That Forgets</a> · <a href="../../README.md#contents">Contents</a> · <a href="../05-a-duel-of-dots/">Chapter 5 · A Duel of Dots →</a>
+</p>
