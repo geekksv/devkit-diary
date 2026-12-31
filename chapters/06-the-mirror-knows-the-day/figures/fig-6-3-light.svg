@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" role="img" aria-label="Figure 6.3 — parse.h reads as the bytes arrive, keeps what the mirror shows, and hangs up — it never holds the whole answer.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#9a5b12"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5c6470"/></marker></defs>
+<rect width="900" height="370" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="899" height="369" fill="none" stroke="#e2e0db"/>
+<text x="32" y="36" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" letter-spacing="3">FIGURE 6.3</text>
+<path d="M32 330 L868 330" stroke="#e2e0db"/>
+<text x="32" y="352" fill="#5c6470" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">parse.h reads as the bytes arrive, keeps what the mirror shows, and hangs up — it never holds the whole answer.</text>
+<text x="32" y="96" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">Wikipedia, on this day</text>
+<text x="32" y="110" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">132,733 bytes</text>
+<rect x="230" y="82" width="489.3" height="20" rx="3" fill="none" stroke="#e2e0db" stroke-dasharray="3 3"/>
+<rect x="230" y="82" width="181.4" height="20" rx="3" fill="#9a5b12" opacity="0.85"/>
+<path d="M411.4 78 L411.4 106" stroke="#14171d" stroke-width="1.5"/>
+<text x="419.37324986670353" y="96" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">49,203 read — five events</text>
+<text x="32" y="146" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">The Guardian, world</text>
+<text x="32" y="160" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">151,917 bytes</text>
+<rect x="230" y="132" width="560.0" height="20" rx="3" fill="none" stroke="#e2e0db" stroke-dasharray="3 3"/>
+<rect x="230" y="132" width="90.2" height="20" rx="3" fill="#9a5b12" opacity="0.85"/>
+<path d="M320.2 128 L320.2 156" stroke="#14171d" stroke-width="1.5"/>
+<text x="328.20925900327154" y="146" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">24,472 read — eight headlines</text>
+<text x="32" y="196" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">BBC World</text>
+<text x="32" y="210" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">16,628 bytes</text>
+<rect x="230" y="182" width="61.3" height="20" rx="3" fill="none" stroke="#e2e0db" stroke-dasharray="3 3"/>
+<rect x="230" y="182" width="23.8" height="20" rx="3" fill="#9a5b12" opacity="0.85"/>
+<path d="M253.8 178 L253.8 206" stroke="#14171d" stroke-width="1.5"/>
+<text x="299.29452266698263" y="196" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">6,455 read</text>
+<text x="32" y="246" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">The Hindu</text>
+<text x="32" y="260" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">50,114 bytes</text>
+<rect x="230" y="232" width="184.7" height="20" rx="3" fill="none" stroke="#e2e0db" stroke-dasharray="3 3"/>
+<rect x="230" y="232" width="23.8" height="20" rx="3" fill="#9a5b12" opacity="0.85"/>
+<path d="M253.8 228 L253.8 256" stroke="#14171d" stroke-width="1.5"/>
+<text x="261.8424929402239" y="246" fill="#14171d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">6,468 read</text>
+<rect x="32" y="288" width="22" height="10" rx="2" fill="#9a5b12" opacity="0.85"/>
+<text x="62" y="297" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">read, then hang up</text>
+<rect x="220" y="288" width="22" height="10" rx="2" fill="none" stroke="#e2e0db" stroke-dasharray="3 3"/>
+<text x="250" y="297" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">never downloaded</text>
+<text x="420" y="297" fill="#9aa1ab" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">small answers, like the weather at about 1 KB, are read whole</text>
+</svg>
