@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-label="Figure 19.2 — A suffix matches only on a dot, so evilgoogle.com is never Google. Unknown names group by their last two labels.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#e8a33d"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8b949e"/></marker></defs>
+<rect width="900" height="390" fill="#0d1117"/>
+<rect x="0.5" y="0.5" width="899" height="389" fill="none" stroke="#232b36"/>
+<text x="32" y="36" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" letter-spacing="3">FIGURE 19.2</text>
+<path d="M32 350 L868 350" stroke="#232b36"/>
+<text x="32" y="372" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">A suffix matches only on a dot, so evilgoogle.com is never Google. Unknown names group by their last two labels.</text>
+<text x="48" y="72" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" letter-spacing="1">THE NAME A DEVICE ASKED FOR</text>
+<text x="362" y="72" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" letter-spacing="1">MATCHED SUFFIX</text>
+<text x="572" y="72" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" letter-spacing="1">BECOMES</text>
+<text x="742" y="72" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" letter-spacing="1">TRACKER?</text>
+<path d="M48 82 L852 82" stroke="#232b36"/>
+<text x="48" y="110" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11"><tspan fill="#8b949e">scontent.</tspan><tspan fill="#e8a33d" font-weight="700">cdninstagram.com</tspan></text>
+<text x="362" y="110" fill="#e8a33d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">cdninstagram.com</text>
+<path d="M540 106 L564 106" stroke="#8b949e" stroke-width="1.4" fill="none" marker-end="url(#am)"/>
+<text x="572" y="110" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">Instagram</text>
+<text x="774" y="110" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" text-anchor="middle">—</text>
+<text x="48" y="144" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11"><tspan fill="#8b949e">r4---sn.</tspan><tspan fill="#e8a33d" font-weight="700">googlevideo.com</tspan></text>
+<text x="362" y="144" fill="#e8a33d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">googlevideo.com</text>
+<path d="M540 140 L564 140" stroke="#8b949e" stroke-width="1.4" fill="none" marker-end="url(#am)"/>
+<text x="572" y="144" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">YouTube</text>
+<text x="774" y="144" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" text-anchor="middle">—</text>
+<text x="48" y="178" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11"><tspan fill="#8b949e">stats.g.</tspan><tspan fill="#e8a33d" font-weight="700">doubleclick.net</tspan></text>
+<text x="362" y="178" fill="#e8a33d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">doubleclick.net</text>
+<path d="M540 174 L564 174" stroke="#8b949e" stroke-width="1.4" fill="none" marker-end="url(#am)"/>
+<text x="572" y="178" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">Google Ads</text>
+<rect x="742" y="164" width="64" height="20" rx="10" fill="#11161d" stroke="#e8a33d" stroke-width="1.2"/>
+<text x="774" y="178" fill="#e8a33d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" text-anchor="middle">tracker</text>
+<text x="48" y="212" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11"><tspan fill="#8b949e">settings.</tspan><tspan fill="#e8a33d" font-weight="700">crashlytics.com</tspan></text>
+<text x="362" y="212" fill="#e8a33d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">crashlytics.com</text>
+<path d="M540 208 L564 208" stroke="#8b949e" stroke-width="1.4" fill="none" marker-end="url(#am)"/>
+<text x="572" y="212" fill="#e8ecf2" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">Crashlytics</text>
+<rect x="742" y="198" width="64" height="20" rx="10" fill="#11161d" stroke="#e8a33d" stroke-width="1.2"/>
+<text x="774" y="212" fill="#e8a33d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10" font-weight="700" text-anchor="middle">tracker</text>
+<text x="48" y="246" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">evilgoogle.com</text>
+<text x="362" y="246" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">google.com ✗ no dot</text>
+<path d="M540 242 L564 242" stroke="#8b949e" stroke-width="1.4" fill="none" marker-end="url(#am)"/>
+<text x="572" y="246" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">evilgoogle.com</text>
+<text x="774" y="246" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" text-anchor="middle">—</text>
+<text x="48" y="280" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">a.b.example.com</text>
+<text x="362" y="280" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11">— none —</text>
+<path d="M540 276 L564 276" stroke="#8b949e" stroke-width="1.4" fill="none" marker-end="url(#am)"/>
+<text x="572" y="280" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" font-weight="700">example.com</text>
+<text x="774" y="280" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="11" text-anchor="middle">—</text>
+<path d="M48 296 L852 296" stroke="#232b36"/>
+<text x="48" y="320" fill="#5a6472" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'JetBrains Mono','Liberation Mono',monospace" font-size="10">Example names. The table is 95 suffixes in activity.h (APPS[]); first match wins, so the more specific suffix is listed first.</text>
+</svg>
